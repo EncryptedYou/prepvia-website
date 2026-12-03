@@ -11,6 +11,8 @@ module.exports = async (req, res) => {
     const coupon = await getCoupon(code);
     const check = validateCoupon(coupon);
     if (!check.ok) return res.status(400).json({ valid: false, message: check.message });
+    const allowedPackage = coupon.package_id || 'bundle';
+    if (allowedPackage !== selectedPackage.id) return res.status(400).json({ valid: false, message: `This coupon is not valid for ${selectedPackage.name}.` });
     const { discount, amount } = calculateDiscount(coupon, selectedPackage.amount);
     return res.status(200).json({ valid: true, code: coupon.code, discount, amount, package_id: selectedPackage.id });
   } catch (error) {

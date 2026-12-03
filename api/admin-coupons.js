@@ -26,6 +26,8 @@ module.exports = async (req, res) => {
       const body = req.body || {};
       const code = cleanCode(body.code);
       const type = body.type === 'percent' ? 'percent' : 'fixed';
+      const packageId = String(body.package_id || '');
+      if (!['bundle', 'neet', 'jee'].includes(packageId)) return res.status(400).json({ message: 'Select a valid package for this coupon.' });
       const discount = Number(body.discount);
       const maxUses = Number(body.maxUses);
       const expiresAt = body.expiresAt ? new Date(body.expiresAt).getTime() : null;
@@ -34,7 +36,7 @@ module.exports = async (req, res) => {
       if (!Number.isInteger(maxUses) || maxUses < 1) return res.status(400).json({ message: 'Usage limit must be at least 1.' });
       if (expiresAt && expiresAt <= Date.now()) return res.status(400).json({ message: 'Expiry must be in the future.' });
       if (await redisGet('coupon:def:' + code)) return res.status(409).json({ message: 'Coupon already exists.' });
-      const coupon = { code, type, discount, maxUses, used: 0, active: true, expiresAt, createdAt: Date.now() };
+      const coupon = { code, type, discount, package_id: packageId, maxUses, used: 0, active: true, expiresAt, createdAt: Date.now() };
       await redisSet('coupon:def:' + code, JSON.stringify(coupon));
       const index = await listCodes();
       if (!index.includes(code)) { index.push(code); await redisSet('coupon:index', JSON.stringify(index)); }
