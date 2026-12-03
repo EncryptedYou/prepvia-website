@@ -73,7 +73,7 @@ nav.s{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5);
 .rt{display:flex;justify-content:space-between;align-items:center;gap:6px}.tg{font:600 .72rem var(--bf);display:flex;align-items:center;gap:6px;color:#3b3b45}.rt .ib{width:34px;height:34px;border-radius:11px;font-size:.95rem;background:rgba(255,255,255,.75)}
 .rb{background:#fff;border-radius:99px;padding:3px 10px;font:700 .72rem var(--bf);display:flex;gap:4px;align-items:center}.rb .i{width:.9em;height:.9em;color:var(--pe2);fill:var(--pe2)}
 .rc h3{margin-top:auto;padding-top:16px;font-size:1rem}.rc p{font-size:.78rem;color:#4a4a55;margin-top:6px;line-height:1.4}
-.rc.more{background:var(--ink);color:#fff}.rc.more p{color:#bbb}
+.rc.more{background:var(--ink);color:#fff}.rc.more p{color:#bbb}.rc.handbook-dark{background:var(--ink);color:#fff;border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px -20px rgba(0,0,0,.5)}.rc.handbook-dark p{color:#bbb}.rc.handbook-dark .tg{color:#ddd}
 /* video */
 .vg{display:grid;gap:18px;margin-top:40px}
 .vid{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 75% 15%,#8b6cff,transparent 55%),linear-gradient(135deg,#1c2b6b,#155eef);cursor:pointer;border:1px solid rgba(255,255,255,.2);width:100%;color:#fff;display:block;box-shadow:0 40px 80px -36px rgba(109,74,232,.8)}
@@ -191,6 +191,7 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 .preview-note:hover{transform:translateX(4px);border-color:rgba(167,139,250,.55);background:rgba(255,255,255,.09)}
 .pn-icon{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(167,139,250,.17);color:#c4b5fd}.pn-icon .i{width:20px;height:20px}
 .preview-note div{min-width:0;flex:1}.preview-note b{display:block;color:#fff;font:700 .9rem var(--hd)}.preview-note small{display:block;color:#b7b7c8;font:400 .76rem/1.45 var(--bf);margin-top:4px}.pn-tag{flex:none;border:1px solid rgba(196,181,253,.24);background:rgba(167,139,250,.12);color:#d8ccff;border-radius:99px;padding:5px 9px;font:700 .65rem var(--bf);white-space:nowrap}
+@media(max-width:767px){.hero .hv{display:none!important}}
 @media(max-width:640px){.vg{gap:14px}.vid{border-radius:20px}.vid .ctl{opacity:1;transform:none;pointer-events:auto;left:8px;right:8px;bottom:8px;padding:6px 8px}.vid-hint{bottom:58px}.preview-note{padding:14px;min-height:78px}.preview-note small{font-size:.72rem}.pn-tag{font-size:.6rem;padding:4px 7px}}
 @media(max-width:480px){.hv{width:min(100%,390px);padding:4px 0 28px}.hb{padding:8px;border-radius:24px}.mi{max-height:300px}.fc.a{left:-3px;top:-5px;transform:scale(.9);transform-origin:left top}.fc.b{right:-2px;width:132px;padding:10px 12px}.ctl{gap:6px;padding:6px 8px;border-radius:13px}#tm{font-size:.66rem}.ctl button{width:29px;height:29px}}
 @media(min-width:1200px){.mi{max-height:520px}}
@@ -224,7 +225,124 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 #features .proof-pill-lilac strong{color:#482257}
 @media(max-width:420px){#features .about-proof.proof-pills{gap:7px;margin-top:16px}#features .proof-pill{min-height:29px;padding:6px 10px;font-size:.64rem}#features .proof-pill strong{font-size:.7rem}}
 
-</style></head><body>
+</style>
+<style>
+/* ===== PrepVia v10: video preview + player + plans ===== */
+/* --- inline preview overlay (original look, tidier sizing) --- */
+.vid .vt{display:block;top:clamp(12px,2.2vw,22px);left:clamp(14px,2.4vw,24px);right:clamp(14px,2.4vw,24px)}
+.vid .vt h3{display:block;max-width:100%;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.88rem,1.5vw,1.1rem);line-height:1.25}
+.vid .pl{width:clamp(52px,6vw,64px);height:clamp(52px,6vw,64px)}
+.vid .pl .i{width:clamp(20px,2.4vw,26px);height:clamp(20px,2.4vw,26px)}
+/* --- popup player --- */
+body.vm-lock{overflow:hidden}
+.vmx{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,40px);background:rgba(4,5,14,0);backdrop-filter:blur(0);visibility:hidden;opacity:0;transition:opacity .3s,background .3s,backdrop-filter .3s,visibility 0s .3s}
+.vmx.open{visibility:visible;opacity:1;background:rgba(4,5,14,.9);backdrop-filter:blur(18px) saturate(130%);transition-delay:0s}
+.vp{position:relative;width:min(1120px,100%);aspect-ratio:16/9;max-height:calc(100dvh - 24px);background:#05060c;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 50px 140px rgba(0,0,0,.7),0 0 100px -20px rgba(109,74,232,.45);transform:translateY(26px) scale(.95);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;color:#fff;user-select:none;-webkit-user-select:none;font-family:var(--bf)}
+.vmx.open .vp{transform:none;opacity:1}
+.vp video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#05060c;display:block}
+.vp:fullscreen{border-radius:0;max-height:none;width:100%;border:0}.vp:-webkit-full-screen{border-radius:0;max-height:none;width:100%}
+.vp-top{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 40px;background:linear-gradient(rgba(4,6,14,.85),transparent);transition:opacity .3s,transform .3s}
+.vp-title{display:flex;align-items:center;gap:10px;min-width:0;font:700 .95rem var(--hd)}
+.vp-title span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp-title em{font-style:normal;flex:none;font:700 .62rem var(--bf);letter-spacing:.12em;padding:4px 9px;border-radius:99px;background:rgba(139,108,255,.3);border:1px solid rgba(190,175,255,.5)}
+.vp-btn{position:relative;flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);color:#fff;cursor:pointer;backdrop-filter:blur(12px);transition:background .2s,transform .2s,border-color .2s;padding:0;font:inherit}
+.vp-btn:hover{background:rgba(139,108,255,.38);border-color:rgba(190,175,255,.6);transform:translateY(-1px)}
+.vp-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vp-btn svg .f{fill:currentColor;stroke:none}
+.vp-btn small{position:absolute;bottom:5px;font:800 7px var(--bf)}
+.vp-close:hover{transform:rotate(90deg);background:rgba(217,74,66,.8);border-color:rgba(255,255,255,.4)}
+.vp-center{position:absolute;z-index:3;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.96);color:#35216e;cursor:pointer;box-shadow:0 18px 50px rgba(0,0,0,.5);opacity:0;transform:scale(.7);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.vp-center svg{width:32px;height:32px;margin-left:4px}
+.vp.paused:not(.loading):not(.err) .vp-center{opacity:1;transform:none;pointer-events:auto}
+.vp-spin{position:absolute;z-index:3;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#a893ff;animation:vspin .8s linear infinite;opacity:0;pointer-events:none;transition:opacity .2s}
+.vp.loading .vp-spin{opacity:1}@keyframes vspin{to{transform:rotate(360deg)}}
+.vp-err{position:absolute;z-index:6;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#1b1640,#05060c 70%)}
+.vp.err .vp-err{display:flex}.vp-err b{font:800 1.15rem var(--hd)}.vp-err p{color:#b9bbd0;font-size:.9rem;max-width:34ch}
+.vp-err button{margin-top:6px;height:42px;padding:0 20px;border-radius:99px;border:0;background:#fff;color:#35216e;font:700 .9rem var(--hd);cursor:pointer}
+.vp-bar{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:54px clamp(14px,2.6vw,28px) 16px;background:linear-gradient(transparent,rgba(4,6,14,.55) 30%,rgba(4,6,14,.95));transition:opacity .3s,transform .3s}
+.vp.idle:not(.paused) .vp-bar,.vp.idle:not(.paused) .vp-top{opacity:0;pointer-events:none}.vp.idle:not(.paused) .vp-bar{transform:translateY(10px)}.vp.idle:not(.paused){cursor:none}
+.vp-seek{position:relative;height:20px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.vp-track{position:relative;width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.2);transition:height .15s}
+.vp-seek:hover .vp-track,.vp-seek.drag .vp-track{height:8px}
+.vp-buf,.vp-fill{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;width:0}
+.vp-buf{background:rgba(255,255,255,.32)}.vp-fill{background:linear-gradient(90deg,#a893ff,#6d4ae8);box-shadow:0 0 14px rgba(139,108,255,.6)}
+.vp-thumb{position:absolute;top:50%;left:0;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(139,108,255,.3),0 2px 8px rgba(0,0,0,.5);transform:scale(0);transition:transform .15s}
+.vp-seek:hover .vp-thumb,.vp-seek.drag .vp-thumb{transform:scale(1)}
+.vp-tip{position:absolute;bottom:22px;left:0;transform:translateX(-50%);background:#fff;color:#1a1240;font:700 .7rem var(--nm);padding:3px 8px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
+.vp-seek:hover .vp-tip,.vp-seek.drag .vp-tip{opacity:1}
+.vp-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.vp-main{width:50px;height:50px;border-radius:17px;background:linear-gradient(145deg,#fff,#e9e4ff);color:#35216e;border-color:#fff;box-shadow:0 8px 26px rgba(139,108,255,.4)}
+.vp-main:hover{background:#fff;transform:scale(1.07)}.vp-main svg{width:22px;height:22px}
+.vp-vol{display:flex;align-items:center;gap:6px}
+.vp-vol input{width:0;opacity:0;transition:width .25s,opacity .25s;height:4px;-webkit-appearance:none;appearance:none;border-radius:99px;background:linear-gradient(90deg,#fff var(--v,100%),rgba(255,255,255,.25) var(--v,100%));cursor:pointer;outline:0}
+.vp-vol:hover input,.vp-vol:focus-within input{width:78px;opacity:1}
+.vp-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff}
+.vp-vol input::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#fff}
+.vp-time{font:600 .78rem var(--nm);color:rgba(255,255,255,.8);padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.vp-sp{flex:1}
+.vp-speed{width:auto;padding:0 12px;font:700 .78rem var(--nm)}
+.vp-menu{position:absolute;right:0;bottom:54px;min-width:116px;background:rgba(18,16,40,.96);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:6px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.6);backdrop-filter:blur(16px)}
+.vp-menu.o{display:block;animation:vmenu .2s}@keyframes vmenu{from{opacity:0;transform:translateY(8px)}}
+.vp-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:0;border-radius:11px;background:none;color:#fff;font:600 .82rem var(--bf);cursor:pointer}
+.vp-menu button:hover{background:rgba(255,255,255,.1)}.vp-menu button.on{background:rgba(139,108,255,.35)}.vp-menu button.on::after{content:"✓";font-size:.8rem}
+.vp-sw{position:relative}.vp-sw .vp-menu{right:-4px}
+.vp-flash{position:absolute;z-index:4;top:50%;width:76px;height:76px;margin-top:-38px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);display:grid;place-items:center;font:800 .8rem var(--hd);opacity:0;pointer-events:none}
+.vp-flash.l{left:12%}.vp-flash.r{right:12%}.vp-flash.show{animation:vfl .6s}@keyframes vfl{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@media(max-width:640px){
+ .vp{border-radius:16px;aspect-ratio:16/10}
+ .vp-top{padding:10px 12px 30px}.vp-title{font-size:.82rem}.vp-title em{display:none}
+ .vp-btn{width:38px;height:38px;border-radius:12px}.vp-main{width:44px;height:44px}
+ .vp-row{gap:6px}.vp-vol input,.vp-vol:hover input{display:none}.vp-time{font-size:.66rem;padding:6px 7px}
+ .vp-center{width:68px;height:68px}.vp-bar{padding:40px 12px 10px}
+ .vp-skip{display:none}
+}
+@media(max-height:480px) and (orientation:landscape){.vp{aspect-ratio:auto;height:calc(100dvh - 20px);width:auto;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.vmx,.vp,.vp-bar,.vp-top,.vp-center{transition:none}.vp-spin{animation-duration:2s}}
+
+/* --- plans --- */
+#plans{padding:44px 0 48px;background:linear-gradient(180deg,var(--cream),#f4f1e6 60%,var(--cream))}
+#plans .ph{text-align:center}#plans .sub{margin-inline:auto}
+.pl-note{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font:600 .78rem var(--bf);color:var(--tx2)}
+.pl-note svg{width:15px;height:15px}
+.plw{position:relative;margin-top:28px}
+.plt{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:10px calc(50% - min(34vw,140px)) 14px;scrollbar-width:none;align-items:stretch;margin:0 -20px}
+.plt::-webkit-scrollbar{display:none}
+.plc{position:relative;flex:0 0 min(68vw,280px);scroll-snap-align:center;display:flex;flex-direction:column;border-radius:26px;padding:11px 14px 12px;border:2px solid transparent;cursor:pointer;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s;-webkit-tap-highlight-color:transparent;outline:0}
+.plc:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.plc.sel{transform:none;border-color:var(--ink)}
+.plc[data-id=neet]{background:#eef9f1}.plc[data-id=bundle]{background:#fff}.plc[data-id=jee]{background:#f6f0ff}
+.pn{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 1.1rem var(--hd);letter-spacing:-.03em;padding-bottom:6px;border-bottom:1px solid rgba(23,23,28,.08)}
+.pn small{font:700 .6rem var(--bf);letter-spacing:.08em;padding:3px 8px;border-radius:99px;background:rgba(23,23,28,.07);white-space:nowrap}
+.pd{margin-top:5px;color:#8b8b96;font-size:.76rem}
+.pp{position:relative;display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.pp b{font:500 clamp(1.9rem,9vw,2.3rem) var(--hd);letter-spacing:-.05em;line-height:1.1}
+.pp span{font-size:.74rem;color:var(--tx2)}
+.stk{position:absolute;top:-8px;right:-2px;background:#e4ff7a;color:#2b3300;font:700 .64rem var(--bf);padding:4px 9px;border-radius:99px;transform:rotate(7deg)}
+.pf2{list-style:none;padding:8px 10px;margin:7px 0 9px;border-radius:14px;display:grid;gap:5px;font-size:.78rem;font-weight:500}
+.plc[data-id=neet] .pf2{background:#dff3e6}.plc[data-id=bundle] .pf2{background:#f7ffd6}.plc[data-id=jee] .pf2{background:#ecdcf8}
+.pf2 li{display:flex;gap:8px;align-items:flex-start;line-height:1.25}
+.pf2 svg{width:16px;height:16px;flex:none;margin-top:1px}
+.pf2 .y{color:#17996a}.pf2 .n{color:#d94a42}.pf2 li.no{color:#8b8b96}
+.pz{display:none}
+.pb{margin-top:auto;width:100%;height:42px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 .9rem var(--hd);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.pb:active{transform:scale(.97)}
+.plc.sel .pb{background:var(--ink);color:#fff}
+.pb svg{width:17px;height:17px}
+.pdots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+.pdots button{width:8px;height:8px;border-radius:99px;border:0;background:#c9c3b3;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.pdots button.on{width:26px;background:var(--ink)}
+.parr{position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid var(--bd);background:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);display:none;place-items:center;cursor:pointer}
+.parr svg{width:20px;height:20px}.parr:disabled{opacity:.35;cursor:default}
+.pl-trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:18px;font-size:.82rem;color:var(--tx2)}
+.pl-trust span{display:flex;gap:6px;align-items:center}.pl-trust svg{width:16px;height:16px;color:var(--mn2)}
+@media(min-width:900px){
+ .plt{justify-content:center;overflow:visible;padding:30px 0;margin:0;gap:22px}
+ .plc{flex:0 0 min(31%,320px);transform:none}
+ .pdots,.parr,.pl-note{display:none}
+}
+@media(prefers-reduced-motion:reduce){.plc,.pdots button{transition:none}}
+</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></symbol>
@@ -259,7 +377,7 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 <nav id="nav"><div class="nb">
 <a href="#home" class="logo" aria-label="PrepVia home"><img class="lg" alt="" width="34" height="34">PrepVia</a>
 <div class="links"><a href="#home">Home</a><a href="#package">Package</a><a href="#preview">Preview</a><a href="#features">Features</a><a href="#faqs">FAQs</a></div>
-<div class="nr"><a class="btn dk sm" href="https://prepvia.shop/checkout.html" data-ev="nav_cta">Get The Kit <svg class="i"><use href="#cart"/></svg></a>
+<div class="nr"><a class="btn dk sm" href="#plans" data-ev="nav_cta">Get The Kit <svg class="i"><use href="#cart"/></svg></a>
 <button class="burger" id="bg" aria-label="Menu" aria-expanded="false" aria-controls="dr"><i></i><i></i><i></i></button></div></div></nav>
 <div class="drawer" id="dr"><a href="#home">Home<svg class="i"><use href="#arrow"/></svg></a><a href="#package">Package<svg class="i"><use href="#arrow"/></svg></a><a href="#preview">Preview<svg class="i"><use href="#arrow"/></svg></a><a href="#features">Features<svg class="i"><use href="#arrow"/></svg></a><a href="#faqs">FAQs<svg class="i"><use href="#arrow"/></svg></a></div>
 
@@ -267,7 +385,7 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 <span class="pill"><b>NEW</b>JEE & NEET Resources Kit</span>
 <h1>The Complete <em>JEE & NEET</em> Resources Kit.</h1>
 <p class="lead">Everything you need in one place – Books, PYQs, Notes, Test Series and much more for Class 11th & 12th.</p>
-<div class="cta"><a class="btn" href="https://prepvia.shop/checkout.html" data-ev="hero_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a><a class="btn ln" href="#preview" data-ev="hero_preview">Preview Package <svg class="i"><use href="#eye"/></svg></a></div>
+<div class="cta"><a class="btn" href="#plans" data-ev="hero_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a><a class="btn ln" href="#preview" data-ev="hero_preview">Preview Package <svg class="i"><use href="#eye"/></svg></a></div>
 <div class="chk"><span><svg class="i"><use href="#folder"/></svg>50GB+ Resources</span><span><svg class="i"><use href="#zap"/></svg>Instant Access</span><span><svg class="i"><use href="#layers"/></svg>Class 11 & 12</span></div><div class="tk"><div class="avs"><i style="background:#d94a42">JE</i><i style="background:#6d4ae8">NE</i><i style="background:#17996a">11</i><i style="background:#d9801a">12</i></div><span>Built for <b>JEE</b> + <b>NEET</b> aspirants, Class 11 & 12</span></div></div>
 <div class="hv" id="hv"><div class="hb"><img class="mi" id="mi" alt="PrepVia kit mockup with laptop and books" width="800" height="700" fetchpriority="high">
 <div class="fb" id="fb"><div class="lap">PrepVia<br>JEE & NEET<br>Kit</div><div class="bk"><span style="background:#d94a42">Physics</span><span style="background:#6d4ae8">Chemistry</span><span style="background:#17996a">Maths / Bio</span><span style="background:#d9801a">PYQs</span></div></div></div>
@@ -281,7 +399,7 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 <section id="package"><div class="wrap"><div class="c rv"><span class="kick"><svg class="i"><use href="#folder"/></svg>Inside the kit</span><h2>What's inside the package?</h2><p class="sub">Ten resource types, organised for Class 11 and 12.</p></div><div class="rg" id="rg"></div></div></section>
 
 <section class="dark" id="preview"><div class="glow" style="background:#6d4ae8;top:-140px;left:-120px"></div><div class="wrap"><div class="rv"><span class="kick"><svg class="i"><use href="#eye"/></svg>Watch</span><h2>Package video preview</h2><p class="sub">Take a quick look inside the PrepVia Resources Kit.</p></div>
-<div class="vg rv"><div class="vid ambient" id="vid"><video id="vv" playsinline muted autoplay loop preload="auto"></video><div class="vgl"></div><div class="vt"><span class="vb">PREPVIA · PACKAGE TOUR</span><h3 id="vtt">Take a look inside your study kit</h3></div><button class="pl" id="pb" aria-label="Play video with sound"><svg class="i" style="width:27px;height:27px"><use href="#play"/></svg></button><div class="ctl"><button id="pp" aria-label="Play or pause"><svg class="i"><use href="#pause"/></svg></button><span id="tm">Preview</span><input type="range" id="sk2" min="0" max="1000" value="0" aria-label="Seek"><button id="fs" aria-label="Fullscreen"><svg class="i"><use href="#expand"/></svg></button></div><span class="vid-hint">Tap to watch with sound</span></div><div class="rel" id="rel"></div></div></div></section>
+<div class="vg rv"><div class="vid ambient" id="vid"><video id="vv" playsinline muted autoplay loop preload="auto"></video><div class="vgl"></div><div class="vt"><h3 id="vtt">Explore the PrepVia Study Kit</h3></div><button class="pl" id="pb" aria-label="Play video with sound"><svg class="i" style="width:27px;height:27px"><use href="#play"/></svg></button></div><div class="rel" id="rel"></div></div></div></section>
 
 <section class="sand" id="media"><div class="wrap"><div class="rv"><span class="kick"><svg class="i"><use href="#cam"/></svg>Samples</span><h2>Media previews</h2><p class="sub">Tap any sample to zoom, then use the arrows to browse.</p></div>
 <div class="tools"><div class="sw"><svg class="i"><use href="#search"/></svg><input class="search" id="q" type="search" placeholder="Search samples" aria-label="Search samples"></div><div class="chips" id="chips"></div></div>
@@ -295,6 +413,29 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 </div></div>
 <div class="resource-map rv"><div class="rm-head"><span class="rm-kicker">INSIDE YOUR LIBRARY</span><span class="rm-count">JEE + NEET</span></div><h3>Everything has its place.</h3><p class="rm-intro">A clear path from learning concepts to exam practice.</p><div class="rm-list"><div class="rm-row"><span class="rm-num">01</span><span class="rm-symbol"><svg class="i"><use href="#book"/></svg></span><div><b>Learn concepts</b><small>Reference books · Institute modules · Handbooks</small></div></div><div class="rm-row"><span class="rm-num">02</span><span class="rm-symbol"><svg class="i"><use href="#pen"/></svg></span><div><b>Revise smarter</b><small>Handwritten notes · Short notes · Mind maps · Formula sheets</small></div></div><div class="rm-row"><span class="rm-num">03</span><span class="rm-symbol"><svg class="i"><use href="#target"/></svg></span><div><b>Practice with purpose</b><small>Chapter-wise PYQs · Test series · Question practice</small></div></div></div><div class="rm-foot"><span class="rm-dot"></span>Organised for focused preparation</div></div></div></section>
 
+<section id="plans" aria-labelledby="plansH"><div class="wrap"><div class="ph rv"><span class="kick"><svg class="i"><use href="#tag"/></svg>Choose your plan</span><h2 id="plansH">Pick the package that fits your exam</h2><p class="sub">One-time payment, instant access. Every plan includes Handwritten Notes + Short Notes.</p><span class="pl-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg><span class="pl-hint">Swipe or tap a plan to select it</span></span></div>
+<div class="plw rv"><button class="parr" id="plPrev" style="left:-6px" aria-label="Previous plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="parr" id="plNext" style="right:-6px" aria-label="Next plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<div class="plt" id="plt" role="radiogroup" aria-label="Package plans">
+<article class="plc" data-id="neet" tabindex="0" role="radio" aria-checked="false" aria-label="NEET Package plan, ₹249">
+<div class="pn">NEET Package</div><p class="pd">Focused on NEET aspirants</p>
+<div class="pp"><b>₹249</b><span>one-time</span></div>
+<ul class="pf2"><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span><b>Up to 20GB</b> NEET resources</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Handwritten Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Short Notes</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>JEE resources</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Extra resources pack</span></li></ul><p class="pz">Everything a NEET aspirant needs to learn, revise and practise in one tidy package.</p>
+<button class="pb" type="button" data-label="NEET Package">Choose</button></article>
+<article class="plc sel" data-id="bundle" tabindex="0" role="radio" aria-checked="true" aria-label="JEE &amp; NEET + Extra plan, ₹499">
+<div class="pn">JEE &amp; NEET + Extra</div><p class="pd">Complete library for both exams</p>
+<div class="pp"><b>₹499</b><span>one-time</span><span class="stk">Most popular</span></div>
+<ul class="pf2"><li class="hl"><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span><b>50GB+</b> JEE &amp; NEET resources</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Handwritten Notes + Short Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Chapter-wise PYQs &amp; test series</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Books, modules, mind maps &amp; formula sheets</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Extra resources included</span></li></ul><p class="pz">Our complete kit: both exams, every resource type, plus bonus extras. The smartest choice if you want everything.</p>
+<button class="pb" type="button" data-label="JEE &amp; NEET + Extra">Choose</button></article>
+<article class="plc" data-id="jee" tabindex="0" role="radio" aria-checked="false" aria-label="JEE Package plan, ₹249">
+<div class="pn">JEE Package</div><p class="pd">Focused on JEE aspirants</p>
+<div class="pp"><b>₹249</b><span>one-time</span></div>
+<ul class="pf2"><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span><b>25GB</b> JEE resources</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Handwritten Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Short Notes</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>NEET resources</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Extra resources pack</span></li></ul><p class="pz">A focused JEE library covering concepts, revision and practice, without the extras you do not need.</p>
+<button class="pb" type="button" data-label="JEE Package">Choose</button></article>
+</div></div>
+<div class="pdots" id="plDots"></div>
+<div class="pl-trust rv"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Secure checkout</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8z"/></svg>Instant access</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg>Support included</span></div></div></section>
+
+
 <section class="sand"><div class="wrap"><div class="c rv"><span class="kick"><svg class="i"><use href="#send"/></svg>Delivery</span><h2>How will you receive it?</h2><p class="sub">Three simple steps from payment to study.</p></div>
 <div class="st"><div class="step rv" style="--bgc:var(--sk);--fg:var(--sk2)"><span class="n">1</span><span class="ib"><svg class="i"><use href="#cart"/></svg></span><h3>Purchase the package</h3><p>Pay securely at checkout.</p></div>
 <div class="step rv" style="--bgc:var(--lv);--fg:var(--lv2)"><span class="n">2</span><span class="ib"><svg class="i"><use href="#mail"/></svg></span><h3>Get instant access on email</h3><p>Your link arrives right away.</p></div>
@@ -306,14 +447,14 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 <div class="car"><div class="trk" id="trk"></div></div><div class="cc"><button id="pv" aria-label="Previous"><svg class="i"><use href="#left"/></svg></button><button id="nx" aria-label="Next"><svg class="i"><use href="#right"/></svg></button></div></div></section>
 
 <section class="dark" id="pricing"><div class="glow" style="background:#a78bfa;top:-100px;left:50%;translate:-50% 0"></div><div class="wrap c" style="position:relative"><div class="rv"><span class="kick"><svg class="i"><use href="#tag"/></svg>Limited offer</span><h2>Get the complete PrepVia kit today</h2></div>
-<div class="pc rv"><div class="pi"><span class="badge"><svg class="i"><use href="#zap"/></svg>50% OFF</span><div class="old">₹499</div><div class="now">₹249</div>
+<div class="pc rv"><div class="pi"><div class="now">₹499</div>
 <div class="cp"><code id="code">PREPVIA50</code><button id="cpy"><svg class="i"><use href="#copy"/></svg>Copy</button></div>
-<p class="off">Get ₹50 OFF for the first 3 students.</p><a class="btn" href="https://prepvia.shop/checkout.html" data-ev="pricing_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a>
+<p class="off">Get ₹50 OFF for the first 3 students.</p><a class="btn" href="#plans" data-ev="pricing_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a>
 <div class="pf"><span><svg class="i"><use href="#shield"/></svg>Secure purchase</span><span><svg class="i"><use href="#zap"/></svg>Instant access</span><span><svg class="i"><use href="#head"/></svg>Support</span></div></div></div></div></section>
 
 <section id="faqs"><div class="wrap"><div class="c rv"><span class="kick"><svg class="i"><use href="#note"/></svg>FAQs</span><h2>Frequently asked questions</h2></div><div class="fq" id="fq"></div></div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="fn rv"><h2>Your preparation deserves better resources.</h2><p class="sub">Stop searching for study materials. Get everything you need in one complete package.</p><a class="btn dk" href="https://prepvia.shop/checkout.html" data-ev="final_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="fn rv"><h2>Your preparation deserves better resources.</h2><p class="sub">Stop searching for study materials. Get everything you need in one complete package.</p><a class="btn dk" href="#plans" data-ev="final_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a></div></div></section>
 
 <footer><div class="wrap"><div class="fg"><div><a class="logo" href="#home"><img class="lg" alt="" width="34" height="34">PrepVia</a><p style="margin-top:12px">Stop Searching, Start Preparing.</p><div class="soc"><a href="https://t.me/PrepViaSupport" aria-label="Telegram" rel="noopener"><svg class="i"><use href="#send"/></svg></a><a href="mailto:prepvia.edu@gmail.com" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a></div></div>
 <div><h3>Quick links</h3><ul><li><a href="#home">Home</a></li><li><a href="#package">Package</a></li><li><a href="#preview">Preview</a></li><li><a href="#faqs">FAQs</a></li></ul></div>
@@ -321,8 +462,34 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 <div><h3>Legal</h3><ul><li><a href="#">Terms & Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">DMCA</a></li></ul></div></div>
 <div class="cr">© 2026 PrepVia. All rights reserved.</div></div></footer>
 
-<div class="sb" id="sb"><div><small>JEE & NEET Kit</small><b>₹249</b><s>₹499</s></div><a class="btn" href="https://prepvia.shop/checkout.html" data-ev="sticky_cta">Get The Kit <svg class="i"><use href="#arrow"/></svg></a></div>
+<div class="sb" id="sb"><div><small>JEE & NEET Kit</small><b>₹499</b></div><a class="btn" href="#plans" data-ev="sticky_cta">Get The Kit <svg class="i"><use href="#arrow"/></svg></a></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="lbi" id="lbi"><img id="lbm" alt=""></div><div class="lbc"><button id="lp" aria-label="Previous"><svg class="i"><use href="#left"/></svg></button><span id="lt"></span><button id="ln" aria-label="Next"><svg class="i"><use href="#right"/></svg></button><button id="lz" aria-label="Zoom"><svg class="i"><use href="#search"/></svg></button><button id="lx" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div></div>
+<div class="vmx" id="videoModal" role="dialog" aria-modal="true" aria-label="PrepVia video player" aria-hidden="true">
+  <div class="vp paused" id="vp">
+    <video id="popupVideo" playsinline preload="metadata"></video>
+    <div class="vp-top"><div class="vp-title"><em>PREVIEW</em><span>Explore the PrepVia Study Kit</span></div>
+      <button class="vp-btn vp-close" id="vpClose" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="vp-flash l" id="flL">-10s</div><div class="vp-flash r" id="flR">+10s</div>
+    <div class="vp-spin"></div>
+    <button class="vp-center" id="vpCenter" aria-label="Play"><svg viewBox="0 0 24 24"><path class="f" d="M7 4l13 8-13 8z"/></svg></button>
+    <div class="vp-err"><b>Video couldn't be loaded</b><p>Please check your connection and try again.</p><button id="vpRetry">Try again</button></div>
+    <div class="vp-bar">
+      <div class="vp-seek" id="vpSeek" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="vp-track"><div class="vp-buf" id="vpBuf"></div><div class="vp-fill" id="vpFill"></div><div class="vp-thumb" id="vpThumb"></div></div><div class="vp-tip" id="vpTip">0:00</div></div>
+      <div class="vp-row">
+        <button class="vp-btn vp-main" id="vpPlay" aria-label="Play"></button>
+        <button class="vp-btn vp-skip" id="vpBack" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><small>10</small></button>
+        <button class="vp-btn vp-skip" id="vpFwd" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><small>10</small></button>
+        <div class="vp-vol"><button class="vp-btn" id="vpMute" aria-label="Mute"></button><input type="range" id="vpVol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div>
+        <span class="vp-time" id="vpTime">0:00 / 0:00</span>
+        <span class="vp-sp"></span>
+        <div class="vp-sw"><button class="vp-btn vp-speed" id="vpSpeed" aria-label="Playback speed" aria-haspopup="true">1x</button><div class="vp-menu" id="vpMenu"></div></div>
+        <button class="vp-btn" id="vpFs" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* ===== CONFIG: GitHub asset paths (relative to site root) ===== */
@@ -339,9 +506,9 @@ let tkf=0;addEventListener('scroll',()=>{if(!tkf){tkf=1;requestAnimationFrame(()
 const tg=o=>{dr.classList.toggle('o',o);bg.setAttribute('aria-expanded',o);nav.classList.toggle('s',o||scrollY>20)};
 bg.onclick=()=>tg(!dr.classList.contains('o'));dr.querySelectorAll('a').forEach(a=>a.onclick=()=>tg(false));
 const P={pk:['var(--pk)','var(--pk2)'],pe:['var(--pe)','var(--pe2)'],lv:['var(--lv)','var(--lv2)'],mn:['var(--mn)','var(--mn2)'],sk:['var(--sk)','var(--sk2)']};
-const sty=k=>`--bgc:${P[k][0]};--fg:${P[k][1]}`;
-const res=[['book','Reference Books','Standard texts for every subject','Books','sk'],['file','PYQs','Chapter-wise and year-wise','Practice','pk'],['pen','Handwritten Notes','Clean, topper-style notes','Notes','pe'],['note','Short Notes','Fast revision before exams','Revision','mn'],['brain','Mind Maps','Visual maps for each chapter','Visual','lv'],['layers','Handbooks','Concise quick-reference books','Reference','mn'],['timer','Test Series','Full-length mock tests','Tests','pk'],['school','Institute Modules','Coaching-grade study modules','Modules','sk'],['sigma','Formula Sheets','Every formula on one page','Formulas','pe'],['plus','And Many More','New additions included','','']];
-$('#rg').innerHTML=res.map((r,i)=>r[4]?`<div class="rc rv" style="${sty(r[4])};transition-delay:${(i%5)*70}ms"><div class="rt"><span class="tg">${r[3]}</span><span class="ib">${ic(r[0])}</span></div><h3>${r[1]}</h3><p>${r[2]}</p></div>`:`<div class="rc more rv"><div class="rt"><span class="tg" style="color:#ddd">Bonus</span><span class="ib" style="color:#fff;background:#3a3a3a">${ic('plus')}</span></div><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
+const sty=k=>k==='dark'?`--bgc:var(--ink);--fg:var(--ink)`: `--bgc:${P[k][0]};--fg:${P[k][1]}`;
+const res=[['book','Reference Books','Standard texts for every subject','Books','sk'],['file','PYQs','Chapter-wise and year-wise','Practice','pk'],['pen','Handwritten Notes','Clean, topper-style notes','Notes','pe'],['note','Short Notes','Fast revision before exams','Revision','mn'],['brain','Mind Maps','Visual maps for each chapter','Visual','lv'],['layers','Handbooks','Concise quick-reference books','Reference','dark'],['timer','Test Series','Full-length mock tests','Tests','pk'],['school','Institute Modules','Coaching-grade study modules','Modules','sk'],['sigma','Formula Sheets','Every formula on one page','Formulas','pe']];
+$('#rg').innerHTML=res.map((r,i)=>r[4]?`<div class="rc rv ${r[4]==='dark'?'handbook-dark':''}" style="${sty(r[4])};transition-delay:${(i%5)*70}ms"><div class="rt"><span class="tg">${r[3]}</span><span class="ib">${ic(r[0])}</span></div><h3>${r[1]}</h3><p>${r[2]}</p></div>`:`<div class="rc more rv"><div class="rt"><span class="tg" style="color:#ddd">Bonus</span><span class="ib" style="color:#fff;background:#3a3a3a">${ic('plus')}</span></div><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
 $('#rel').innerHTML=`<div class="preview-note"><span class="pn-icon">${ic('folder')}</span><div><b>Everything in one library</b><small>Books, notes, PYQs and more — neatly organised.</small></div><span class="pn-tag">50GB+</span></div><div class="preview-note"><span class="pn-icon"><svg class="i"><use href="#target"/></svg></span><div><b>Made for JEE + NEET</b><small>Exam-focused resources for Class 11 &amp; 12.</small></div><span class="pn-tag">2 Exams</span></div><div class="preview-note"><span class="pn-icon">${ic('zap')}</span><div><b>Start preparing instantly</b><small>One convenient place. Less searching, more studying.</small></div><span class="pn-tag">Instant</span></div>`
 const wy=[['layers','All-in-one study kit','Every resource in a single package.','sk'],['clock','Time-saving resources','Skip the hunt, start studying.','pe'],['target','Exam-focused content','Built around JEE and NEET syllabi.','pk'],['phone','Easy accessibility','Open on phone, tablet or laptop.','mn'],['zap','Instant digital delivery','Access lands in your inbox.','lv'],['head','Dedicated support','Reach us on email or Telegram.','pk']];
 $('#wg').innerHTML=wy.map((w,i)=>`<div class="wc rv" style="${sty(w[3])};transition-delay:${(i%3)*80}ms"><span class="ib">${ic(w[0])}</span><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('')
@@ -377,20 +544,91 @@ $('#lp').onclick=()=>show(cur-1);$('#ln').onclick=()=>show(cur+1);$('#lx').oncli
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('o')};
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
 addEventListener('keydown',e=>{if(!lb.classList.contains('o'))return;if(e.key=='Escape')lb.classList.remove('o');if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
-/* Ambient video preview with a simple click-to-watch experience */
-const VIDEO='assets/intro.mp4',vid=$('#vid'),vv=$('#vv'),sk2=$('#sk2');
-let playing=false,startedWithSound=false;
-const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-const ui=()=>{const cu=vv.currentTime||0,d=Number.isFinite(vv.duration)?vv.duration:0;sk2.value=d?cu/d*1000:0;$('#tm').textContent=d?`${fmt(cu)} / ${fmt(d)}`:'Preview';vid.classList.toggle('play',playing);$('#pp').innerHTML=ic(playing?'pause':'play')};
-const setP=p=>{if(p){vv.muted=false;vv.loop=false;startedWithSound=true;const pr=vv.play();if(pr)pr.catch(()=>{playing=false;ui();toast('Unable to play video. Check assets/intro.mp4')})}else{vv.pause();playing=false}ui()};
-vv.onerror=()=>{playing=false;vid.classList.remove('live');$('#vtt').textContent='Video preview unavailable';$('#tm').textContent='Check assets/intro.mp4';ui()};
-vv.onloadedmetadata=ui;vv.onloadeddata=()=>{vid.classList.add('live');ui()};vv.ontimeupdate=ui;vv.onplay=()=>{playing=true;ui()};vv.onpause=()=>{playing=false;ui()};vv.onended=()=>{playing=false;ui()};vv.src=VIDEO;
-vv.play().then(()=>{playing=false;ui()}).catch(()=>{vv.muted=true;playing=false;ui()});
-$('#pb').onclick=()=>{track('video_play',{});if(!startedWithSound&&vv.currentTime>0)vv.currentTime=0;setP(true)};
-$('#pp').onclick=()=>{if(vv.paused){if(vv.ended)vv.currentTime=0;setP(true)}else setP(false)};
-sk2.oninput=()=>{if(Number.isFinite(vv.duration))vv.currentTime=sk2.value/1000*vv.duration;ui()};
-$('#fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():(vid.requestFullscreen||vid.webkitRequestFullscreen||(()=>{})).call(vid)};
-ui();
+/* ===== Video: ambient preview + custom popup player ===== */
+const VIDEO='assets/intro.mp4',vid=$('#vid'),vv=$('#vv'),vm=$('#videoModal'),vp=$('#vp'),pv=$('#popupVideo');
+const fmt=t=>{t=Math.max(0,t||0);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+const SVGP='<svg viewBox="0 0 24 24"><path class="f" d="M7 4l13 8-13 8z"/></svg>',SVGPA='<svg viewBox="0 0 24 24"><rect class="f" x="6" y="4" width="4.5" height="16" rx="1.2"/><rect class="f" x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>';
+const SVGV='<svg viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',SVGM='<svg viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+let vOpen=false,idleT,lastFocus=null;
+vv.src=VIDEO;vv.muted=true;vv.loop=true;vv.play().catch(()=>{});
+vv.onloadeddata=()=>vid.classList.add('live');
+vv.onerror=()=>{vid.classList.remove('live');const h=$('#vtt');if(h)h.textContent='Explore the PrepVia Study Kit'};
+const setIdle=()=>{vp.classList.remove('idle');clearTimeout(idleT);if(!pv.paused)idleT=setTimeout(()=>{if(!$('#vpMenu').classList.contains('o'))vp.classList.add('idle')},2600)};
+const upd=()=>{const d=isFinite(pv.duration)?pv.duration:0,c=pv.currentTime||0,p=d?c/d*100:0;
+ $('#vpFill').style.width=p+'%';$('#vpThumb').style.left=p+'%';$('#vpTime').textContent=fmt(c)+' / '+fmt(d);$('#vpSeek').setAttribute('aria-valuenow',Math.round(p));
+ if(pv.buffered.length){let b=0;for(let i=0;i<pv.buffered.length;i++)if(pv.buffered.start(i)<=c+.5)b=Math.max(b,pv.buffered.end(i));$('#vpBuf').style.width=(d?b/d*100:0)+'%'}};
+const icons=()=>{const p=pv.paused;vp.classList.toggle('paused',p);$('#vpPlay').innerHTML=p?SVGP:SVGPA;$('#vpPlay').setAttribute('aria-label',p?'Play':'Pause');$('#vpCenter').setAttribute('aria-label',p?'Play':'Pause');
+ const m=pv.muted||pv.volume===0;$('#vpMute').innerHTML=m?SVGM:SVGV;$('#vpMute').setAttribute('aria-label',m?'Unmute':'Mute');const v=m?0:pv.volume;$('#vpVol').value=v;$('#vpVol').style.setProperty('--v',v*100+'%')};
+const toggle=()=>{if(pv.paused||pv.ended){pv.play().catch(()=>{pv.muted=true;pv.play().catch(()=>{})})}else pv.pause()};
+const skip=s=>{if(!isFinite(pv.duration))return;pv.currentTime=Math.min(pv.duration,Math.max(0,pv.currentTime+s));const f=$(s<0?'#flL':'#flR');f.classList.remove('show');void f.offsetWidth;f.classList.add('show');upd();setIdle()};
+const loadVid=()=>{vp.classList.remove('err');vp.classList.add('loading');pv.src=VIDEO;pv.load()};
+function openVideo(){lastFocus=document.activeElement;vOpen=true;vm.classList.add('open');vm.setAttribute('aria-hidden','false');document.body.classList.add('vm-lock');vv.pause();
+ if(!pv.getAttribute('src'))loadVid();else{pv.currentTime=0}
+ pv.muted=false;icons();upd();toggle();setIdle();$('#vpClose').focus({preventScroll:true});track('video_play',{})}
+function closeVideo(){if(!vOpen)return;vOpen=false;pv.pause();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});vm.classList.remove('open');vm.setAttribute('aria-hidden','true');document.body.classList.remove('vm-lock');$('#vpMenu').classList.remove('o');vv.play().catch(()=>{});(lastFocus||$('#pb')).focus({preventScroll:true})}
+$('#pb').onclick=openVideo;$('#vpClose').onclick=closeVideo;
+vm.addEventListener('click',e=>{if(e.target===vm)closeVideo()});
+$('#vpPlay').onclick=$('#vpCenter').onclick=toggle;
+pv.addEventListener('click',()=>{if($('#vpMenu').classList.contains('o'))$('#vpMenu').classList.remove('o');else toggle()});
+pv.addEventListener('dblclick',()=>$('#vpFs').click());
+$('#vpBack').onclick=()=>skip(-10);$('#vpFwd').onclick=()=>skip(10);
+$('#vpMute').onclick=()=>{pv.muted=!pv.muted;if(!pv.muted&&pv.volume===0)pv.volume=.6;icons()};
+$('#vpVol').oninput=e=>{pv.volume=+e.target.value;pv.muted=pv.volume===0;icons()};
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+$('#vpFs').onclick=()=>{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(vp.requestFullscreen)vp.requestFullscreen().catch(()=>{});else if(vp.webkitRequestFullscreen)vp.webkitRequestFullscreen();else if(pv.webkitEnterFullscreen)pv.webkitEnterFullscreen()};
+/* speed menu */
+const SP=[.5,.75,1,1.25,1.5,2],menu=$('#vpMenu');
+menu.innerHTML=SP.map(s=>`<button type="button" data-s="${s}" class="${s===1?'on':''}">${s===1?'Normal':s+'x'}</button>`).join('');
+$('#vpSpeed').onclick=e=>{e.stopPropagation();menu.classList.toggle('o')};
+menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;pv.playbackRate=+b.dataset.s;menu.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#vpSpeed').textContent=(+b.dataset.s)+'x';menu.classList.remove('o')};
+vp.addEventListener('click',e=>{if(!e.target.closest('.vp-sw'))menu.classList.remove('o')});
+/* seek bar (pointer drag) */
+const sk=$('#vpSeek');let dragging=false;
+const seekAt=x=>{const r=sk.getBoundingClientRect(),p=Math.min(1,Math.max(0,(x-r.left)/r.width));if(isFinite(pv.duration))pv.currentTime=p*pv.duration;upd()};
+sk.addEventListener('pointerdown',e=>{dragging=true;sk.classList.add('drag');sk.setPointerCapture(e.pointerId);seekAt(e.clientX)});
+sk.addEventListener('pointermove',e=>{const r=sk.getBoundingClientRect(),p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));$('#vpTip').style.left=p*100+'%';$('#vpTip').textContent=fmt(p*(pv.duration||0));if(dragging)seekAt(e.clientX)});
+sk.addEventListener('pointerup',()=>{dragging=false;sk.classList.remove('drag')});sk.addEventListener('pointercancel',()=>{dragging=false;sk.classList.remove('drag')});
+sk.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){skip(-5);e.stopPropagation()}if(e.key==='ArrowRight'){skip(5);e.stopPropagation()}});
+/* video events */
+pv.addEventListener('timeupdate',upd);pv.addEventListener('progress',upd);pv.addEventListener('loadedmetadata',upd);pv.addEventListener('durationchange',upd);
+pv.addEventListener('play',()=>{icons();setIdle()});pv.addEventListener('pause',()=>{icons();setIdle()});pv.addEventListener('ended',()=>{icons();vp.classList.remove('idle')});
+pv.addEventListener('volumechange',icons);
+['waiting','loadstart','seeking'].forEach(n=>pv.addEventListener(n,()=>vp.classList.add('loading')));
+['canplay','playing','seeked','loadeddata'].forEach(n=>pv.addEventListener(n,()=>vp.classList.remove('loading')));
+pv.addEventListener('error',()=>{vp.classList.remove('loading');vp.classList.add('err')});
+$('#vpRetry').onclick=()=>{loadVid();pv.play().catch(()=>{})};
+vp.addEventListener('mousemove',setIdle);vp.addEventListener('touchstart',setIdle,{passive:true});
+/* keyboard */
+addEventListener('keydown',e=>{if(!vOpen)return;const k=e.key;
+ if(k==='Escape'){if(menu.classList.contains('o'))menu.classList.remove('o');else if(!fsEl())closeVideo();return}
+ if(k==='Tab'){const f=[...vm.querySelectorAll('button:not([disabled]),input,[tabindex="0"]')].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}return}
+ if(e.target.closest&&e.target.closest('input,#vpSeek'))return;
+ if(k===' '||k==='k'||k==='K'){if(e.target.tagName==='BUTTON')return;e.preventDefault();toggle()}
+ else if(k==='ArrowLeft'){e.preventDefault();skip(-10)}else if(k==='ArrowRight'){e.preventDefault();skip(10)}
+ else if(k==='m'||k==='M')$('#vpMute').click();else if(k==='f'||k==='F')$('#vpFs').click();
+ else if(k==='ArrowUp'){e.preventDefault();pv.volume=Math.min(1,pv.volume+.1);pv.muted=false}else if(k==='ArrowDown'){e.preventDefault();pv.volume=Math.max(0,pv.volume-.1)}});
+icons();upd();
+
+/* ===== Plans carousel ===== */
+(()=>{const tr=$('#plt');if(!tr)return;const cards=[...tr.querySelectorAll('.plc')],dots=$('#plDots'),prev=$('#plPrev'),next=$('#plNext');
+ const CHECKOUT='https://prepvia.shop/checkout.html',PLAN={neet:'neet',bundle:'jee-neet',jee:'jee'};
+ let cur=cards.findIndex(c=>c.classList.contains('sel'));if(cur<0)cur=1;
+ dots.innerHTML=cards.map((c,i)=>`<button type="button" aria-label="Select ${c.querySelector('.pn').firstChild.textContent.trim()}"></button>`).join('');
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const center=(i,smooth)=>{const c=cards[i];if(tr.scrollWidth<=tr.clientWidth+2)return;tr.scrollTo({left:c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})};
+ const paint=()=>{cards.forEach((c,i)=>{const s=i===cur;c.classList.toggle('sel',s);c.setAttribute('aria-checked',s);const b=c.querySelector('.pb');b.innerHTML=s?`Purchase now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`:'Choose'});
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));prev.disabled=cur===0;next.disabled=cur===cards.length-1};
+ const select=(i,scroll=true)=>{i=Math.max(0,Math.min(cards.length-1,i));const ch=i!==cur;cur=i;paint();if(scroll)center(i,true);if(ch)track('plan_select',{plan:cards[i].dataset.id})};
+ const buy=()=>{const id=cards[cur].dataset.id;track('plan_purchase',{plan:id});location.href=CHECKOUT+'?plan='+PLAN[id]};
+ cards.forEach((c,i)=>{c.addEventListener('click',e=>{if(i!==cur){select(i);return}if(e.target.closest('.pb'))buy()});
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i!==cur)select(i);else buy()}else if(e.key==='ArrowRight'){e.preventDefault();select(i+1);cards[Math.min(cards.length-1,i+1)].focus({preventScroll:true})}else if(e.key==='ArrowLeft'){e.preventDefault();select(i-1);cards[Math.max(0,i-1)].focus({preventScroll:true})}})});
+ [...dots.children].forEach((d,i)=>d.onclick=()=>select(i));prev.onclick=()=>select(cur-1);next.onclick=()=>select(cur+1);
+ /* select the card nearest the centre while the user swipes */
+ let raf=0;tr.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(tr.scrollWidth<=tr.clientWidth+2)return;const mid=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});if(best!==cur){cur=best;paint();track('plan_select',{plan:cards[best].dataset.id})}})},{passive:true});
+ paint();center(cur,false);addEventListener('resize',()=>center(cur,false));
+ /* centre once fonts/layout settle */
+ addEventListener('load',()=>center(cur,false));
+})();
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('o');setTimeout(()=>t.classList.remove('o'),2200)};
 $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText('PREPVIA50');toast('Coupon PREPVIA50 copied')}catch(e){const r=document.createRange();r.selectNodeContents($('#code'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Coupon selected. Press copy on your device')}track('coupon_copy',{})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
