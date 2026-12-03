@@ -662,22 +662,31 @@ addEventListener('keydown',e=>{if(!vOpen)return;const k=e.key;
  else if(k==='ArrowUp'){e.preventDefault();pv.volume=Math.min(1,pv.volume+.1);pv.muted=false}else if(k==='ArrowDown'){e.preventDefault();pv.volume=Math.max(0,pv.volume-.1)}});
 icons();upd();
 
-/* ===== Plans carousel ===== */
+/* ===== Plans carousel + site-wide package selection ===== */
 (()=>{const tr=$('#plt');if(!tr)return;const cards=[...tr.querySelectorAll('.plc')],dots=$('#plDots'),prev=$('#plPrev'),next=$('#plNext');
  const CHECKOUT='https://prepvia.shop/checkout.html',PLAN={neet:'neet',bundle:'jee-neet',jee:'jee'};
+ const DETAILS={neet:{price:249,name:'NEET Package'},bundle:{price:499,name:'JEE & NEET + Extra'},jee:{price:249,name:'JEE Package'}};
  let cur=cards.findIndex(c=>c.classList.contains('sel'));if(cur<0)cur=1;
- dots.innerHTML=cards.map((c,i)=>`<button type="button" aria-label="Select ${c.querySelector('.pn').firstChild.textContent.trim()}"></button>`).join('');
+ let hasChosenPlan=false;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const checkoutUrl=()=>CHECKOUT+'?plan='+PLAN[cards[cur].dataset.id];
+ const syncSitePrice=()=>{const id=cards[cur].dataset.id,d=DETAILS[id];document.querySelectorAll('.now').forEach(el=>el.textContent='₹'+d.price);const sticky=$('#sb');if(sticky){sticky.querySelector('small').textContent=d.name;sticky.querySelector('b').textContent='₹'+d.price}document.querySelectorAll('[data-ev]').forEach(a=>{a.href=hasChosenPlan?checkoutUrl():'#plans'});};
+ const scrollToCards=()=>{const nav=$('#nav'),offset=(nav?nav.getBoundingClientRect().height:0)+14;const top=tr.getBoundingClientRect().top+window.scrollY-offset;window.scrollTo({top,behavior:reduce?'auto':'smooth'});};
+ dots.innerHTML=cards.map((c,i)=>`<button type="button" aria-label="Select ${c.querySelector('.pn').firstChild.textContent.trim()}"></button>`).join('');
  const center=(i,smooth)=>{const c=cards[i];if(tr.scrollWidth<=tr.clientWidth+2)return;tr.scrollTo({left:c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})};
- const paint=()=>{cards.forEach((c,i)=>{const s=i===cur;c.classList.toggle('sel',s);c.setAttribute('aria-checked',s);const b=c.querySelector('.pb');b.innerHTML=s?`Purchase now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`:'Choose'});
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));prev.disabled=cur===0;next.disabled=cur===cards.length-1};
- const select=(i,scroll=true)=>{i=Math.max(0,Math.min(cards.length-1,i));const ch=i!==cur;cur=i;paint();if(scroll)center(i,true);if(ch)track('plan_select',{plan:cards[i].dataset.id})};
- const buy=()=>{const id=cards[cur].dataset.id;track('plan_purchase',{plan:id});location.href=CHECKOUT+'?plan='+PLAN[id]};
- cards.forEach((c,i)=>{c.addEventListener('click',e=>{if(i!==cur){select(i);return}if(e.target.closest('.pb'))buy()});
-  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i!==cur)select(i);else buy()}else if(e.key==='ArrowRight'){e.preventDefault();select(i+1);cards[Math.min(cards.length-1,i+1)].focus({preventScroll:true})}else if(e.key==='ArrowLeft'){e.preventDefault();select(i-1);cards[Math.max(0,i-1)].focus({preventScroll:true})}})});
+ const paint=()=>{cards.forEach((c,i)=>{const s=i===cur;c.classList.toggle('sel',s);c.setAttribute('aria-checked',s);const b=c.querySelector('.pb');b.innerHTML=s?(hasChosenPlan?`Continue to checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`:`Select this package <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`):'Choose'});
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));prev.disabled=cur===0;next.disabled=cur===cards.length-1;syncSitePrice()};
+ const select=(i,scroll=true)=>{i=Math.max(0,Math.min(cards.length-1,i));const ch=i!==cur;cur=i;hasChosenPlan=true;paint();if(scroll)center(i,true);if(ch)track('plan_select',{plan:cards[i].dataset.id});};
+ const buy=()=>{const id=cards[cur].dataset.id;hasChosenPlan=true;paint();track('plan_purchase',{plan:id});location.href=checkoutUrl()};
+ document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(hasChosenPlan){track('plan_purchase',{plan:cards[cur].dataset.id,source:a.dataset.ev});location.href=checkoutUrl()}else{scrollToCards()}}));
+ cards.forEach((c,i)=>{c.addEventListener('click',e=>{if(e.target.closest('.pb')){if(i!==cur)select(i);else if(hasChosenPlan)buy();else select(i,false);return}if(i!==cur||!hasChosenPlan)select(i)});
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i!==cur||!hasChosenPlan)select(i);else buy()}else if(e.key==='ArrowRight'){e.preventDefault();select(i+1);cards[Math.min(cards.length-1,i+1)].focus({preventScroll:true})}else if(e.key==='ArrowLeft'){e.preventDefault();select(i-1);cards[Math.max(0,i-1)].focus({preventScroll:true})}})});
  [...dots.children].forEach((d,i)=>d.onclick=()=>select(i));prev.onclick=()=>select(cur-1);next.onclick=()=>select(cur+1);
- /* select the card nearest the centre while the user swipes */
- let raf=0;tr.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(tr.scrollWidth<=tr.clientWidth+2)return;const mid=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});if(best!==cur){cur=best;paint();track('plan_select',{plan:cards[best].dataset.id})}})},{passive:true});
+ /* A deliberate swipe can also select a plan; ignore programmatic centring. */
+ let raf=0,userScroll=false,userScrollTimer=0;
+ const markUserScroll=()=>{userScroll=true;clearTimeout(userScrollTimer);userScrollTimer=setTimeout(()=>{userScroll=false},900)};
+ tr.addEventListener('pointerdown',markUserScroll,{passive:true});tr.addEventListener('touchstart',markUserScroll,{passive:true});tr.addEventListener('wheel',markUserScroll,{passive:true});
+ tr.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(tr.scrollWidth<=tr.clientWidth+2)return;const mid=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});if(best!==cur){cur=best;if(userScroll)hasChosenPlan=true;paint();track('plan_select',{plan:cards[best].dataset.id})}})},{passive:true});
  paint();center(cur,false);addEventListener('resize',()=>center(cur,false));
  /* centre once fonts/layout settle */
  addEventListener('load',()=>center(cur,false));
