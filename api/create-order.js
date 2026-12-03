@@ -4,12 +4,15 @@ const {
   calculateDiscount, redisSet, redisSetNX, redisDel, reservationKey, randomId, redisGet
 } = require('../lib/coupons');
 const { recordEvent } = require('../lib/analytics-store');
+const { getPackage } = require('../lib/packages');
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
   let reservation = null;
   let orderCouponKey = null;
   try {
-    const { name, email, phone, coupon, analytics, telegram_link } = req.body || {};
+    const { name, email, phone, coupon, analytics, telegram_link, package_id } = req.body || {};
+    const selectedPackage = getPackage(package_id || 'bundle');
+    if (!selectedPackage) return res.status(400).json({ message: 'Please select a valid package.' });
     if (!name || !email || !/^\d{10}$/.test(String(phone || '')))
       return res.status(400).json({ message: 'Invalid customer details.' });
 
@@ -19,7 +22,7 @@ module.exports = async (req, res) => {
 
 
     const code = cleanCode(coupon);
-    let finalAmount = BASE_AMOUNT;
+    let finalAmount = selectedPackage.amount;
     let discount = 0;
     let couponRecord = null;
 
@@ -28,7 +31,7 @@ module.exports = async (req, res) => {
       const check = validateCoupon(couponRecord);
       if (!check.ok) return res.status(400).json({ message: check.message });
 
-      const calc = calculateDiscount(couponRecord, BASE_AMOUNT);
+      const calc = calculateDiscount(couponRecord, selectedPackage.amount);
       discount = calc.discount;
       finalAmount = calc.amount;
 
@@ -47,7 +50,7 @@ module.exports = async (req, res) => {
         currency: 'INR',
         receipt: 'pv_' + Date.now() + '_' + crypto.randomBytes(4).toString('hex'),
         notes: {
-          product: 'JEE & NEET Success Package', name: String(name), email: String(email), phone: String(phone),
+          product: selectedPackage.name, package_id: selectedPackage.id, name: String(name), email: String(email), phone: String(phone),
           coupon: code || 'NONE', discount_paise: String(discount),
           ...(typeof telegram_link === 'string' && /^[a-f0-9]{64}$/i.test(telegram_link)
             ? { telegram_link: telegram_link.toLowerCase() }
@@ -86,6 +89,8 @@ module.exports = async (req, res) => {
     if (couponRecord) {
       orderCouponKey = 'coupon:order:' + data.id;
       const snapshot = {
+        package_id: selectedPackage.id,
+        base_amount: selectedPackage.amount,
         coupon: couponRecord.code,
         type: couponRecord.type,
         discount: discount,
@@ -96,7 +101,7 @@ module.exports = async (req, res) => {
       await redisSet(orderCouponKey, JSON.stringify(snapshot), RESERVATION_TTL);
     }
 
-    return res.status(200).json({ order_id: data.id, key_id: key, amount: finalAmount, discount, coupon: code || null });
+    return res.status(200).json({ order_id: data.id, key_id: key, amount: finalAmount, discount, coupon: code || null, package_id: selectedPackage.id, product: selectedPackage.name });
   } catch (error) {
     console.error('Order creation error:', error);
     if (reservation) await redisDel(reservation).catch(() => {});
