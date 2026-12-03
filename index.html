@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PrepVia – JEE & NEET Complete Resources Kit</title>
-<meta name="description" content="50GB+ JEE & NEET resources for Class 11 and 12: books, PYQs, notes, mind maps, test series. Get the complete kit for ₹249.">
+<meta name="description" content="50GB+ JEE & NEET resources for Class 11 and 12: books, PYQs, notes, mind maps, test series. Packages from ₹249 to ₹499.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -300,8 +300,8 @@ body.vm-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.vmx,.vp,.vp-bar,.vp-top,.vp-center{transition:none}.vp-spin{animation-duration:2s}}
 
 /* --- plans --- */
-#plans{padding:44px 0 48px;background:linear-gradient(180deg,var(--cream),#f4f1e6 60%,var(--cream))}
-#plans .ph{text-align:center}#plans .sub{margin-inline:auto}
+#package{padding:44px 0 48px;background:linear-gradient(180deg,var(--cream),#f4f1e6 60%,var(--cream))}
+#package .ph{text-align:center}#package .sub{margin-inline:auto}
 .pl-note{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font:600 .78rem var(--bf);color:var(--tx2)}
 .pl-note svg{width:15px;height:15px}
 .plw{position:relative;margin-top:28px}
@@ -457,7 +457,7 @@ body.vm-lock{overflow:hidden}
 <section style="padding-top:0"><div class="wrap"><div class="fn rv"><h2>Your preparation deserves better resources.</h2><p class="sub">Stop searching for study materials. Get everything you need in one complete package.</p><a class="btn dk" href="#plans" data-ev="final_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a></div></div></section>
 
 <footer><div class="wrap"><div class="fg"><div><a class="logo" href="#home"><img class="lg" alt="" width="34" height="34">PrepVia</a><p style="margin-top:12px">Stop Searching, Start Preparing.</p><div class="soc"><a href="https://t.me/PrepViaSupport" aria-label="Telegram" rel="noopener"><svg class="i"><use href="#send"/></svg></a><a href="mailto:prepvia.edu@gmail.com" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a></div></div>
-<div><h3>Quick links</h3><ul><li><a href="#home">Home</a></li><li><a href="#package">Package</a></li><li><a href="#preview">Preview</a></li><li><a href="#faqs">FAQs</a></li></ul></div>
+<div><h3>Quick links</h3><ul><li><a href="#home">Home</a></li><li><a href="#plans">Package</a></li><li><a href="#preview">Preview</a></li><li><a href="#faqs">FAQs</a></li></ul></div>
 <div><h3>Support</h3><ul><li><a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a></li><li><a href="https://t.me/PrepViaSupport" rel="noopener">Telegram</a></li><li><a href="https://instagram.com/" rel="noopener">Instagram</a></li></ul></div>
 <div><h3>Legal</h3><ul><li><a href="#">Terms & Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">DMCA</a></li></ul></div></div>
 <div class="cr">© 2026 PrepVia. All rights reserved.</div></div></footer>
@@ -609,25 +609,27 @@ addEventListener('keydown',e=>{if(!vOpen)return;const k=e.key;
  else if(k==='ArrowUp'){e.preventDefault();pv.volume=Math.min(1,pv.volume+.1);pv.muted=false}else if(k==='ArrowDown'){e.preventDefault();pv.volume=Math.max(0,pv.volume-.1)}});
 icons();upd();
 
-/* ===== Plans carousel ===== */
+/* ===== Plans carousel + site-wide selected package ===== */
 (()=>{const tr=$('#plt');if(!tr)return;const cards=[...tr.querySelectorAll('.plc')],dots=$('#plDots'),prev=$('#plPrev'),next=$('#plNext');
  const CHECKOUT='https://prepvia.shop/checkout.html',PLAN={neet:'neet',bundle:'jee-neet',jee:'jee'};
+ const DETAILS={neet:{name:'NEET Package',price:249},bundle:{name:'JEE & NEET + Extra',price:499},jee:{name:'JEE Package',price:249}};
  let cur=cards.findIndex(c=>c.classList.contains('sel'));if(cur<0)cur=1;
+ let userChosen=false;
  dots.innerHTML=cards.map((c,i)=>`<button type="button" aria-label="Select ${c.querySelector('.pn').firstChild.textContent.trim()}"></button>`).join('');
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const center=(i,smooth)=>{const c=cards[i];if(tr.scrollWidth<=tr.clientWidth+2)return;tr.scrollTo({left:c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})};
- const paint=()=>{cards.forEach((c,i)=>{const s=i===cur;c.classList.toggle('sel',s);c.setAttribute('aria-checked',s);const b=c.querySelector('.pb');b.innerHTML=s?`Purchase now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`:'Choose'});
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));prev.disabled=cur===0;next.disabled=cur===cards.length-1};
- const select=(i,scroll=true)=>{i=Math.max(0,Math.min(cards.length-1,i));const ch=i!==cur;cur=i;paint();if(scroll)center(i,true);if(ch)track('plan_select',{plan:cards[i].dataset.id})};
+ const center=(i,smooth)=>{const c=cards[i];if(!c)return;const left=c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2;tr.scrollTo({left,behavior:smooth&&!reduce?'smooth':'auto'})};
+ const updateSitePrice=()=>{const d=DETAILS[cards[cur].dataset.id];document.querySelectorAll('.now').forEach(el=>el.textContent='₹'+d.price);const sticky=$('#sb');if(sticky){const small=sticky.querySelector('small'),price=sticky.querySelector('b');if(small)small.textContent=d.name;if(price)price.textContent='₹'+d.price;}};
+ const paint=()=>{cards.forEach((c,i)=>{const selected=i===cur;c.classList.toggle('sel',selected);c.setAttribute('aria-checked',String(selected));const b=c.querySelector('.pb');if(b)b.innerHTML=selected?`Purchase now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`:'Choose'});
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));if(prev)prev.disabled=cur===0;if(next)next.disabled=cur===cards.length-1;updateSitePrice()};
+ const select=(i,scroll=true,explicit=true)=>{i=Math.max(0,Math.min(cards.length-1,i));const changed=i!==cur;cur=i;if(explicit)userChosen=true;paint();if(scroll)center(i,true);if(changed)track('plan_select',{plan:cards[i].dataset.id})};
  const buy=()=>{const id=cards[cur].dataset.id;track('plan_purchase',{plan:id});location.href=CHECKOUT+'?plan='+PLAN[id]};
- cards.forEach((c,i)=>{c.addEventListener('click',e=>{if(i!==cur){select(i);return}if(e.target.closest('.pb'))buy()});
-  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i!==cur)select(i);else buy()}else if(e.key==='ArrowRight'){e.preventDefault();select(i+1);cards[Math.min(cards.length-1,i+1)].focus({preventScroll:true})}else if(e.key==='ArrowLeft'){e.preventDefault();select(i-1);cards[Math.max(0,i-1)].focus({preventScroll:true})}})});
- [...dots.children].forEach((d,i)=>d.onclick=()=>select(i));prev.onclick=()=>select(cur-1);next.onclick=()=>select(cur+1);
- /* select the card nearest the centre while the user swipes */
- let raf=0;tr.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(tr.scrollWidth<=tr.clientWidth+2)return;const mid=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});if(best!==cur){cur=best;paint();track('plan_select',{plan:cards[best].dataset.id})}})},{passive:true});
- paint();center(cur,false);addEventListener('resize',()=>center(cur,false));
- /* centre once fonts/layout settle */
- addEventListener('load',()=>center(cur,false));
+ const scrollToCards=()=>{const top=tr.getBoundingClientRect().top+window.scrollY-100;window.scrollTo({top,behavior:reduce?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search+'#plans')};
+ document.querySelectorAll('[data-ev="nav_cta"],[data-ev="hero_cta"],[data-ev="pricing_cta"],[data-ev="final_cta"],[data-ev="sticky_cta"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();track(a.dataset.ev,{plan:cards[cur].dataset.id});if(userChosen)buy();else scrollToCards()})});
+ cards.forEach((c,i)=>{c.addEventListener('click',e=>{if(i!==cur){select(i,true,true);return}userChosen=true;if(e.target.closest('.pb'))buy()});
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i!==cur)select(i,true,true);else buy()}else if(e.key==='ArrowRight'){e.preventDefault();select(i+1,true,true);cards[Math.min(cards.length-1,i+1)].focus({preventScroll:true})}else if(e.key==='ArrowLeft'){e.preventDefault();select(i-1,true,true);cards[Math.max(0,i-1)].focus({preventScroll:true})}})});
+ [...dots.children].forEach((d,i)=>d.onclick=()=>select(i,true,true));if(prev)prev.onclick=()=>select(cur-1,true,true);if(next)next.onclick=()=>select(cur+1,true,true);
+ let raf=0;tr.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(tr.scrollWidth<=tr.clientWidth+2)return;const mid=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,i)=>{const dist=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(dist<bd){bd=dist;best=i}});if(best!==cur)select(best,false,true)})},{passive:true});
+ paint();center(cur,false);addEventListener('resize',()=>center(cur,false));addEventListener('load',()=>center(cur,false));
 })();
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('o');setTimeout(()=>t.classList.remove('o'),2200)};
 $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText('PREPVIA50');toast('Coupon PREPVIA50 copied')}catch(e){const r=document.createRange();r.selectNodeContents($('#code'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Coupon selected. Press copy on your device')}track('coupon_copy',{})};
