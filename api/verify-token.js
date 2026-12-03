@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { redisSetNX } = require('../lib/coupons');
+const { getPackage } = require('../lib/packages');
 
 const sign = (value, secret) =>
   crypto.createHmac('sha256', secret).update(value).digest('hex');
@@ -45,12 +46,15 @@ module.exports = async (req, res) => {
       return res.status(400).json({ verified: false });
     }
 
+    const selectedPackage = getPackage(data.package_id);
     if (
       !data.payment_id ||
       !data.order_id ||
       data.currency !== 'INR' ||
       !Number.isFinite(Number(data.amount)) ||
-      Number(data.amount) <= 0
+      Number(data.amount) <= 0 ||
+      !selectedPackage ||
+      data.product !== selectedPackage.name
     ) {
       return res.status(400).json({ verified: false });
     }
@@ -73,6 +77,9 @@ module.exports = async (req, res) => {
       amount: Number(data.amount),
       currency: data.currency,
       payment_id: data.payment_id,
+      package_id: selectedPackage.id,
+      product: selectedPackage.name,
+      package_drive_link: selectedPackage.driveLink,
       should_track_purchase: Boolean(shouldTrackPurchase)
     });
   } catch (error) {
