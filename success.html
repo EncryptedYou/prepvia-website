@@ -148,7 +148,7 @@ h1{font-size:clamp(46px,8vw,88px);line-height:.95;letter-spacing:-4px;margin:22p
 
     <div class="access-action">
       <a class="neon-btn"
-         href="https://drive.google.com/drive/folders/1V3GtPtz0YFBndpbs6j7Hq1c8g2aes99Z?usp=drive_link"
+         href="#" id="packageAccessLink"
          target="_blank" rel="noopener">
         <span class="gift-small">🎁</span>
         <span id="buttonText">Access Your Success Package</span>
@@ -217,6 +217,17 @@ h1{font-size:clamp(46px,8vw,88px);line-height:.95;letter-spacing:-4px;margin:22p
         return;
       }
 
+      // Use the package link returned by the backend after validating the signed token.
+      const accessLink = document.getElementById('packageAccessLink');
+      const accessButtonText = document.getElementById('buttonText');
+      if (!d.package_drive_link || !/^https:\/\/drive\.google\.com\/drive\/folders\/[A-Za-z0-9_-]+(?:\?.*)?$/.test(d.package_drive_link)) {
+        fail('Your payment is verified, but the package link could not be loaded. Please contact Prep.via support.');
+        return;
+      }
+      accessLink.href = d.package_drive_link;
+      accessButtonText.textContent = 'Access ' + (d.product || 'Your Package');
+      accessLink.setAttribute('aria-label', 'Access ' + (d.product || 'your package'));
+
       // Meta Pixel: fire Purchase only after server-side verification AND
       // only when the backend grants the one-time purchase claim.
       const pixelId = '1603265484823391';
@@ -235,9 +246,9 @@ h1{font-size:clamp(46px,8vw,88px);line-height:.95;letter-spacing:-4px;margin:22p
         fbq('track','Purchase',{
           value:Number(d.amount),
           currency:d.currency || 'INR',
-          content_name:'JEE & NEET Success Package',
+          content_name:d.product || 'PrepVia Package',
           content_type:'product',
-          content_ids:['prepvia-success-package']
+          content_ids:['prepvia-' + String(d.package_id || 'package')]
         });
       }
 
@@ -265,8 +276,8 @@ h1{font-size:clamp(46px,8vw,88px);line-height:.95;letter-spacing:-4px;margin:22p
       const subtitle=document.getElementById('subtitle');
       const lines=[
         ['Payment Successful!','Thank you for choosing Prep.via. Your Success Package is ready to help you study smarter, stay organised, and move closer to your goals.'],
-        ['Your Gift Is Ready!','Everything you need for smarter JEE & NEET preparation is now unlocked for you.'],
-        ['Package Unlocked!','Open your Success Package and start exploring your complete collection of resources.']
+        ['Your Gift Is Ready!','Your ' + (d.product || 'PrepVia package') + ' is now unlocked for you.'],
+        ['Package Unlocked!','Open your ' + (d.product || 'package') + ' and start exploring your resources.']
       ];
       let n=0;
       setInterval(()=>{
