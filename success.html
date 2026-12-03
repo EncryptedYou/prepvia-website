@@ -2,185 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Payment Successful | Prep.via</title>
-<meta name="theme-color" content="#11111b">
+<meta name="theme-color" content="#7c5cfc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0b16;
-  --text:#ffffff;
-  --muted:#b9bed0;
-  --pink:#ff2fb3;
-  --purple:#8b5cf6;
-  --blue:#20b7ff;
-  --cyan:#2de2e6;
-  --orange:#ff9f1c;
+  --ink:#0a0a24;
+  --muted:#6b6f85;
+  --violet:#7c5cfc;
+  --violet-deep:#5a3be0;
+  --violet-soft:#efeafe;
+  --lime:#c6f432;
+  --panel:#f6f6fa;
+  --line:#e4e4ee;
+  --bg:#8a6bff;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+html,body{margin:0;min-height:100%;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden}
-.page{min-height:100vh;display:grid;place-items:center;padding:80px 22px 55px;position:relative;isolation:isolate;overflow:hidden}
-.page::before{content:"";position:absolute;inset:0;z-index:-2;background:
-radial-gradient(circle at 50% 40%,rgba(139,92,246,.15),transparent 28%),
-radial-gradient(circle at 50% 80%,rgba(32,183,255,.08),transparent 40%),
-linear-gradient(135deg,#090913,#101027 55%,#080812)}
-.page::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent)}
 
-.bubble{position:absolute;border-radius:50%;z-index:-1;overflow:hidden;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.22);box-shadow:inset 10px 10px 24px rgba(255,255,255,.09),inset -12px -12px 28px rgba(0,0,0,.14);animation:drift var(--duration) ease-in-out infinite alternate}.bubble::before{content:"";position:absolute;width:34%;height:34%;left:18%;top:13%;border-radius:50%;background:rgba(255,255,255,.25);filter:blur(2px)}.bubble::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,47,179,.16),transparent 35%,rgba(32,183,255,.15) 72%,rgba(139,92,246,.14))}.b1{width:330px;height:330px;left:-120px;top:4%;--duration:12s}.b2{width:420px;height:420px;right:-150px;top:10%;--duration:15s}.b3{width:370px;height:370px;right:-90px;bottom:-120px;--duration:13s}.b4{width:300px;height:300px;left:-90px;bottom:-110px;--duration:16s}.b5{width:150px;height:150px;left:12%;top:65%;--duration:10s}.b6{width:110px;height:110px;right:14%;bottom:8%;--duration:11s}
-@keyframes drift{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  100%{transform:translate3d(var(--mx,55px),var(--my,35px),0) scale(1.08)}
+/* ---------- page backdrop: violet dome + soft lavender lower half ---------- */
+.page{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:28px 18px 28px;background:linear-gradient(#f1edff,#f1edff)}
+.page::before{content:"";position:absolute;left:-20%;right:-20%;top:0;height:430px;z-index:-2;background:var(--bg);border-radius:0 0 50% 50% / 0 0 120px 120px}
+.page::after{content:"";position:absolute;left:50%;top:-140px;width:900px;height:900px;transform:translateX(-50%);z-index:-1;opacity:.14;
+  background:repeating-conic-gradient(from 0deg,#fff 0 8deg,transparent 8deg 20deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000,transparent 62%);mask-image:radial-gradient(circle at 50% 50%,#000,transparent 62%)}
+
+.brand{font-size:22px;font-weight:700;letter-spacing:-.04em;color:#fff;margin:2px 0 24px}
+.brand span{color:var(--lime)}
+
+/* ---------- ticket card ---------- */
+.ticket{width:min(440px,100%);position:relative;filter:drop-shadow(0 24px 40px rgba(40,20,120,.28))}
+.ticket-top,.ticket-bottom{background:#fff;position:relative}
+.ticket-top{border-radius:28px 28px 0 0;padding:34px 26px 28px;text-align:center}
+.ticket-bottom{border-radius:0 0 28px 28px;padding:24px 22px 22px}
+/* perforation with side notches */
+.perf{position:relative;height:0}
+.perf::before,.perf::after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:#f1edff;z-index:2}
+.perf::before{left:-14px}.perf::after{right:-14px}
+.perf i{position:absolute;left:26px;right:26px;top:0;border-top:2px dashed var(--line);z-index:1}
+.ticket-top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#fff}
+
+/* check badge with rays */
+.badge{width:112px;height:112px;margin:0 auto 18px;position:relative;display:grid;place-items:center}
+.badge::before{content:"";position:absolute;inset:-34px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(124,92,252,.13) 0 9deg,transparent 9deg 24deg);
+  -webkit-mask-image:radial-gradient(circle,#000 38%,transparent 70%);mask-image:radial-gradient(circle,#000 38%,transparent 70%);
+  animation:spin 40s linear infinite}
+.badge-ring{position:absolute;inset:0;border-radius:50%;background:var(--violet-soft)}
+.badge-core{position:relative;width:78px;height:78px;border-radius:50%;background:linear-gradient(145deg,#9a82ff,var(--violet-deep));display:grid;place-items:center;box-shadow:0 10px 24px rgba(90,59,224,.38);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.badge-core svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .35s ease forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.verified{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--violet-soft);color:var(--violet-deep);font-size:12.5px;font-weight:700}
+.verified i{width:7px;height:7px;border-radius:50%;background:var(--violet)}
+
+h1{font-size:clamp(30px,8vw,38px);line-height:1.08;letter-spacing:-.035em;font-weight:700;margin:16px 0 10px}
+.gradient{color:var(--ink)}
+.subtitle{margin:0 auto;max-width:340px;min-height:72px;color:var(--muted);font-size:15px;line-height:1.5}
+
+/* ---------- instructions panel ---------- */
+.steps-head{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:700}
+.steps-head b{width:20px;height:20px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:12px}
+.access-note{background:var(--panel);border-radius:20px;padding:6px 16px;margin-bottom:16px}
+.access-note ul{list-style:none;margin:0;padding:0}
+.access-note li{display:flex;gap:11px;align-items:flex-start;padding:12px 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.access-note li+li{border-top:1px solid var(--line)}
+.access-note li svg{flex:0 0 18px;width:18px;height:18px;margin-top:1px;stroke:var(--violet);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.access-note strong{color:var(--ink);font-weight:700}
+
+/* ---------- buttons ---------- */
+.neon-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:8px 8px 8px 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:16px;font-weight:500;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 22px rgba(10,10,36,.25)}
+.neon-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(10,10,36,.3)}
+.neon-btn:focus-visible,.telegram-support:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.neon-btn .lead{display:flex;align-items:center;gap:10px;min-width:0}
+.neon-btn .lead svg{flex:0 0 22px;width:22px;height:22px;stroke:var(--lime);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#buttonText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.neon-btn .go{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transition:transform .2s}
+.neon-btn:hover .go{transform:translateX(3px)}
+.neon-btn .go svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.telegram-support{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px;min-height:52px;padding:10px 18px;border-radius:999px;background:#eaf6fd;color:#0e5f8f;text-decoration:none;font-size:14.5px;font-weight:700;transition:background .2s,transform .2s}
+.telegram-support:hover{background:#dcf0fb;transform:translateY(-1px)}
+.telegram-support svg{width:20px;height:20px;fill:#29a9ea;flex:0 0 20px}
+
+.footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center;line-height:1.6}
+.footer a{color:var(--violet-deep);text-decoration:none;font-weight:700}
+
+@media(max-width:420px){
+  .ticket-top{padding:28px 18px 24px}.ticket-bottom{padding:20px 16px 18px}
+  .perf i{left:18px;right:18px}
+  .access-note li{font-size:13px}
 }
-.b1,.b4{--mx:65px;--my:45px}.b2,.b3{--mx:-55px;--my:55px}.b5{--mx:85px;--my:-55px}.b6{--mx:-60px;--my:-70px}
+@media(prefers-reduced-motion:reduce){
+  .badge::before,.badge-core,.badge-core svg{animation:none}.badge-core svg{stroke-dashoffset:0}
+}
 
+/* confetti layer (used by existing script) */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
 .confetti{position:absolute;top:-25px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate3d(var(--x),112vh,0) rotate(var(--r));opacity:0}}
-
-.brand{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:24px;font-weight:850;letter-spacing:-1px}
-.brand span{background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-.content{width:min(820px,100%);text-align:center;position:relative}
-.gift-wrap{height:145px;display:grid;place-items:center;margin-bottom:8px;animation:giftFloat 3.4s ease-in-out infinite}
-@keyframes giftFloat{50%{transform:translateY(-10px) rotate(-2deg)}}
-.gift{
- width:112px;height:96px;position:relative;border-radius:14px 14px 20px 20px;
- background:linear-gradient(135deg,var(--purple),var(--pink) 52%,var(--blue));
-
-}
-.gift:before{content:"";position:absolute;width:20px;height:100%;left:50%;transform:translateX(-50%);background:linear-gradient(#ffd76a,#ff9f1c);box-shadow:none}
-.gift:after{content:"";position:absolute;width:128px;height:28px;left:-8px;top:-14px;border-radius:12px;background:linear-gradient(90deg,#8b5cf6,#ff2fb3,#20b7ff);box-shadow:none}
-.bow{position:absolute;width:30px;height:42px;top:-48px;border:7px solid #ffd76a;border-radius:50% 50% 10% 50%;left:28px;transform:rotate(-32deg);filter:drop-shadow(0 0 8px #ffb700)}
-.bow.r{left:55px;transform:scaleX(-1) rotate(-32deg)}
-
-.verified{display:inline-flex;align-items:center;gap:8px;color:#d9d9e7;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px;margin-top:8px}
-.verified i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
-
-h1{font-size:clamp(46px,8vw,88px);line-height:.95;letter-spacing:-4px;margin:22px 0 20px}
-.gradient{background:linear-gradient(90deg,#fff 5%,var(--pink) 42%,var(--purple) 62%,var(--cyan) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientMove 5s linear infinite}
-@keyframes gradientMove{to{background-position:220% 0}}
-.subtitle{max-width:640px;margin:auto;color:var(--muted);font-size:16px;line-height:1.8}
-.dream{margin:30px auto 34px;font-size:14px;letter-spacing:2px;font-weight:800;text-transform:uppercase;background:linear-gradient(90deg,var(--orange),var(--pink),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-.neon-btn{width:min(620px,100%);margin:auto;position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 28px;border-radius:16px;text-decoration:none;color:white;font-size:17px;font-weight:850;letter-spacing:.2px;background:linear-gradient(110deg,#ff2fb3,#8b5cf6,#20b7ff);background-size:180% 100%;animation:buttonShift 5s ease infinite;transition:transform .25s,filter .25s}.neon-btn:hover{transform:translateY(-3px);filter:brightness(1.08)}@keyframes buttonShift{50%{background-position:100% 0}}
-.gift-small{font-size:22px}.arrow{font-size:23px;transition:.25s}.neon-btn:hover .arrow{transform:translateX(7px)}
-.access-action{width:min(620px,100%);margin:0 auto}
-.access-note{
-  margin-top:14px;
-  padding:16px 18px 15px;
-  text-align:left;
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:16px;
-  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  box-shadow:0 12px 35px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.06);
-}
-.access-note-head{display:flex;align-items:center;gap:9px;color:#fff;font-size:13px;margin-bottom:9px}
-.access-note-icon{
-  width:22px;height:22px;display:grid;place-items:center;flex:0 0 22px;
-  border-radius:50%;font-size:13px;font-weight:900;
-  color:#fff;background:linear-gradient(135deg,var(--pink),var(--purple));
-  box-shadow:0 0 16px rgba(139,92,246,.28)
-}
-.access-note ul{margin:0;padding-left:29px;color:#aeb2c3;font-size:12.5px;line-height:1.62}
-.access-note li{padding-left:3px;margin:2px 0}
-.access-note li::marker{color:#8b5cf6}
-.access-note strong{color:#f4f5fa}
-.telegram-support{
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08);
-  color:#cfd8ff;text-decoration:none;font-size:12px;font-weight:700;
-  transition:color .2s,transform .2s
-}
-.telegram-support:hover{color:#fff;transform:translateY(-1px)}
-.telegram-support svg{width:17px;height:17px;fill:#29a9ea;flex:0 0 17px}
-@media(max-width:600px){
-  .access-action{width:100%}
-  .access-note{padding:14px 14px 13px;border-radius:14px;margin-top:11px}
-  .access-note-head{font-size:12.5px}
-  .access-note ul{font-size:11.5px;line-height:1.55;padding-left:25px}
-  .telegram-support{font-size:11.5px;line-height:1.45;text-align:center}
-}
-
-
-.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px;color:#aeb2c3;font-size:13px}
-.meta b{color:white}.meta span{color:#6f7486}
-.footer{position:absolute;bottom:24px;color:#74798b;font-size:12px;text-align:center}
-.footer a{color:#c9cede;text-decoration:none}
-@media(max-width:600px){
- .page{padding:95px 18px 70px}.brand{top:22px}.gift-wrap{height:125px}.gift{transform:scale(.86)}
- h1{letter-spacing:-2.5px}.subtitle{font-size:15px}.dream{font-size:11px;letter-spacing:1.4px}
- .b1{width:230px;height:230px}.b2{width:260px;height:260px}.b3{width:260px;height:260px}.b4{width:230px;height:230px}
- .neon-btn{padding:18px 15px;font-size:15px}
- .footer{position:static;margin-top:45px}
-}
 </style>
 </head>
 <body>
-<div id="verificationStatus" style="position:fixed;inset:0;background:#0b0b16;z-index:9999;display:grid;place-items:center;padding:24px;text-align:center;color:#fff">
-  <div style="max-width:520px">
+<div id="verificationStatus" style="position:fixed;inset:0;background:#f1edff;z-index:9999;display:grid;place-items:center;padding:24px;text-align:center;color:#0a0a24;font-family:'DM Sans',system-ui,Arial,sans-serif">
+  <div style="max-width:420px;background:#fff;border-radius:28px;padding:36px 26px;box-shadow:0 24px 40px rgba(40,20,120,.18)">
     <div id="verificationIcon" style="font-size:44px;margin-bottom:14px">⏳</div>
-    <h2 id="verificationTitle" style="font-size:28px;margin:0 0 12px">Verifying your payment…</h2>
-    <p id="verificationMessage" style="color:#b9bed0;line-height:1.7;margin:0">Please wait while we securely confirm your payment.</p>
+    <h2 id="verificationTitle" style="font-size:26px;letter-spacing:-.03em;margin:0 0 10px">Verifying your payment…</h2>
+    <p id="verificationMessage" style="color:#6b6f85;line-height:1.6;margin:0">Please wait while we securely confirm your payment.</p>
   </div>
 </div>
 <div id="confetti"></div>
 
 <main class="page">
-  <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
-  <div class="bubble b4"></div><div class="bubble b5"></div><div class="bubble b6"></div>
-
   <div class="brand">Prep<span>.via</span></div>
 
-  <section class="content">
-    <div class="gift-wrap">
-      <div class="gift"><i class="bow"></i><i class="bow r"></i></div>
-    </div>
+  <div class="ticket">
+    <section class="ticket-top">
+      <div class="badge" aria-hidden="true">
+        <div class="badge-ring"></div>
+        <div class="badge-core">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+      </div>
 
-    <div class="verified"><i></i> Payment confirmed</div>
+      <div class="verified"><i></i> Payment confirmed</div>
 
-    <h1 id="title"><span class="gradient">Payment Successful!</span></h1>
+      <h1 id="title"><span class="gradient">Payment Successful!</span></h1>
 
-    <p class="subtitle" id="subtitle">
-      Thank you for choosing Prep.via. Your Success Package is ready to help you study smarter, stay organised, and move closer to your goals.
-    </p>
+      <p class="subtitle" id="subtitle">
+        Thank you for choosing Prep.via. Your Success Package is ready to help you study smarter, stay organised, and move closer to your goals.
+      </p>
+    </section>
 
-    <div class="dream">Your next step starts here</div>
+    <div class="perf" aria-hidden="true"><i></i></div>
 
-    <div class="access-action">
-      <a class="neon-btn"
-         href="#" id="packageAccessLink"
-         target="_blank" rel="noopener">
-        <span class="gift-small">🎁</span>
-        <span id="buttonText">Access Your Success Package</span>
-        <span class="arrow">→</span>
+    <section class="ticket-bottom">
+      <div class="access-note" role="note" aria-label="Important access instructions">
+        <p class="steps-head"><b aria-hidden="true">!</b> Important access instructions</p>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>
+            <span>Request access only from the <strong>email address used during checkout</strong>.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+            <span>Please <strong>do not send multiple access requests at the same time</strong>.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            <span>Sharing this package link with others may result in your access being <strong>permanently revoked</strong>.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Access requests are generally reviewed and accepted <strong>within 1 hour</strong>.</span>
+          </li>
+        </ul>
+      </div>
+
+      <a class="neon-btn" href="#" id="packageAccessLink" target="_blank" rel="noopener">
+        <span class="lead">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M7.5 8a2.5 2.5 0 010-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 010 5"/></svg>
+          <span id="buttonText">Access Your Success Package</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
 
-      <div class="access-note" role="note" aria-label="Important access instructions">
-        <div class="access-note-head">
-          <span class="access-note-icon" aria-hidden="true">!</span>
-          <strong>Important access instructions</strong>
-        </div>
-        <ul>
-          <li>Request access only from the <strong>email address used during checkout</strong>.</li>
-          <li>Please <strong>do not send multiple access requests at the same time</strong>.</li>
-          <li>Sharing this package link with others may result in your access being <strong>permanently revoked</strong>.</li>
-          <li>Access requests are generally reviewed and accepted <strong>within 1 hour</strong>.</li>
-        </ul>
-        <a class="telegram-support" href="https://t.me/PrepviaSupport" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21.6 3.2 2.9 10.4c-1.28.5-1.27 1.2-.23 1.5l4.8 1.5 1.84 5.62c.22.62.11.87.75.87.5 0 .72-.23.99-.5l2.32-2.26 4.83 3.57c.89.49 1.53.24 1.75-.83l3.17-14.94c.33-1.33-.5-1.93-1.52-1.73Zm-12.86 9.86 10.98-6.93c.55-.33 1.05-.15.64.21l-8.9 8.04-.35 3.53-1.37-4.85-1-.31Z"/>
-          </svg>
-          Need help? Contact us on Telegram <b>@PrepviaSupport</b>
-        </a>
-      </div>
-    </div>
+      <a class="telegram-support" href="https://t.me/PrepViaShop" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21.6 3.2 2.9 10.4c-1.28.5-1.27 1.2-.23 1.5l4.8 1.5 1.84 5.62c.22.62.11.87.75.87.5 0 .72-.23.99-.5l2.32-2.26 4.83 3.57c.89.49 1.53.24 1.75-.83l3.17-14.94c.33-1.33-.5-1.93-1.52-1.73Zm-12.86 9.86 10.98-6.93c.55-.33 1.05-.15.64.21l-8.9 8.04-.35 3.53-1.37-4.85-1-.31Z"/>
+        </svg>
+        Need help? Contact support
+      </a>
+    </section>
+  </div>
 
-    <div class="meta">
-      <b>Curated resources</b><span>•</span><b>Instant access</b><span>•</span><b>Study with confidence</b>
-    </div>
-  </section>
-
-  <div class="footer">Prep.via © 2026 · All Rights Reserved · <a href="https://t.me/PrepviaSupport" target="_blank" rel="noopener noreferrer">Support on Telegram · @PrepviaSupport</a></div>
+  <div class="footer">Prep.via © 2026 · All Rights Reserved · <a href="https://t.me/PrepViaShop" target="_blank" rel="noopener noreferrer">Support on Telegram</a></div>
 </main>
 
 <script>
