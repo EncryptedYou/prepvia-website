@@ -43,6 +43,12 @@ module.exports = async (req, res) => {
       return res.status(400).json({message:"Unsupported analytics event."});
     }
 
+    const validId = value => typeof value === "string" && value.length >= 8 && value.length <= 100 && /^[A-Za-z0-9._:-]+$/.test(value);
+    if (!validId(body.session_id) || !validId(body.visitor_id))
+      return res.status(400).json({message:"Invalid analytics identity."});
+    if (body.page != null && (typeof body.page !== "string" || body.page.length > 200 || !body.page.startsWith("/") || body.page.startsWith("//")))
+      return res.status(400).json({message:"Invalid analytics page."});
+
     const safe = {
       visitor_id: body.visitor_id,
       session_id: body.session_id,
