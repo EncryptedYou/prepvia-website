@@ -1,8 +1,8 @@
+const { requireAdmin } = require('../lib/admin-auth');
 const crypto = require("crypto");
 
 const redisUrl = process.env.KV_REST_API_URL;
 const redisToken = process.env.KV_REST_API_TOKEN;
-const adminSecret = process.env.ADMIN_SECRET;
 
 async function redis(command, ...args) {
   if (!redisUrl || !redisToken) throw new Error("Redis is not configured.");
@@ -13,9 +13,7 @@ async function redis(command, ...args) {
   if (!r.ok) throw new Error("Redis request failed.");
   return r.json();
 }
-function authorized(req) {
-  return !!adminSecret && String(req.headers.authorization || "") === "Bearer " + adminSecret;
-}
+
 function cleanCode(v) { return String(v || "").trim().toUpperCase().replace(/\s+/g, ""); }
 function safeCode(v) { return /^[A-Z0-9_-]{3,40}$/.test(cleanCode(v)); }
 function randomCode() {
@@ -37,7 +35,7 @@ async function saveIndex(codes) {
   await redis("set", "referral:index", JSON.stringify(codes));
 }
 module.exports = async (req,res) => {
-  if (!authorized(req)) return res.status(401).json({message:"Unauthorized"});
+  if (!await requireAdmin(req, res)) return;
   try {
     if (req.method === "GET") {
       const settingsRaw = await redis("get", "prepvia:attribution:days");

@@ -1,13 +1,13 @@
-const redisUrl=process.env.KV_REST_API_URL, redisToken=process.env.KV_REST_API_TOKEN, adminSecret=process.env.ADMIN_SECRET;
+const { requireAdmin } = require('../lib/admin-auth');
+const redisUrl=process.env.KV_REST_API_URL, redisToken=process.env.KV_REST_API_TOKEN;
 async function redis(command,...args){if(!redisUrl||!redisToken)throw new Error("Redis analytics is not configured.");const path=[command,...args.map(v=>encodeURIComponent(String(v)))].join("/");const r=await fetch(redisUrl.replace(/\/$/,"")+"/"+path,{headers:{Authorization:"Bearer "+redisToken}});if(!r.ok)throw new Error("Redis request failed.");return r.json()}
-function authorized(req){return !!adminSecret&&String(req.headers.authorization||"")==="Bearer "+adminSecret}
 function dayStart(ts){const d=new Date(ts);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}
 function range(req){const q=req.query||{},now=Date.now(),r=String(q.range||"30d");if(r==="custom"){const s=Date.parse(q.start||""),e=Date.parse(q.end||"");if(!Number.isFinite(s)||!Number.isFinite(e)||e<=s)throw Error("Invalid custom date range.");return{s,e}}
  const t=dayStart(now); if(r==="today")return{s:t,e:t+86400000}; if(r==="7d")return{s:t-6*86400000,e:t+86400000}; return{s:t-29*86400000,e:t+86400000}}
 function code(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,40)}
 function addHash(target,raw){const x=raw?.result;if(Array.isArray(x)){for(let i=0;i+1<x.length;i+=2)target[x[i]]= (target[x[i]]||0)+Number(x[i+1]||0)}else if(x&&typeof x==="object")for(const[k,v]of Object.entries(x))target[k]=(target[k]||0)+Number(v||0)}
 module.exports=async(req,res)=>{
- if(!authorized(req))return res.status(401).json({message:"Unauthorized"}); if(req.method!=="GET")return res.status(405).json({message:"Method not allowed"});
+ if(!await requireAdmin(req,res))return; if(req.method!=="GET")return res.status(405).json({message:"Method not allowed"});
  try{
   const rc=code(req.query?.code); if(!rc)return res.status(400).json({message:"Referral code is required."});
   const {s,e}=range(req), sources={},devices={},hours={}, daily=[]; let views=0,buy=0,checkout=0,failures=0,purchases=0,revenue=0; const visitors=new Set(),sessions=new Set();

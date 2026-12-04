@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 const { redisSetNX } = require('../lib/coupons');
-const { getPackage } = require('../lib/packages');
+const { getPackage, getPackageDeliveryLink } = require('../lib/packages');
 
 const sign = (value, secret) =>
   crypto.createHmac('sha256', secret).update(value).digest('hex');
@@ -72,6 +72,9 @@ module.exports = async (req, res) => {
       31536000
     );
 
+    const deliveryLink = getPackageDeliveryLink(data.package_id);
+    if (!deliveryLink) return res.status(503).json({ verified: false, message: 'Package delivery is temporarily unavailable.' });
+
     return res.status(200).json({
       verified: true,
       amount: Number(data.amount),
@@ -79,7 +82,7 @@ module.exports = async (req, res) => {
       payment_id: data.payment_id,
       package_id: selectedPackage.id,
       product: selectedPackage.name,
-      package_drive_link: selectedPackage.driveLink,
+      package_drive_link: deliveryLink,
       should_track_purchase: Boolean(shouldTrackPurchase)
     });
   } catch (error) {

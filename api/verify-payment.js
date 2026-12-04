@@ -4,7 +4,8 @@ const {
   getCoupon, redisGet, redisSet, redisSetNX, redisDel
 } = require('../lib/coupons');
 const { recordVerifiedPurchase } = require('../lib/analytics-store');
-const { getPackage } = require('../lib/packages');
+const { getPackage, getPackageDeliveryLink } = require('../lib/packages');
+const { enqueueDelivery } = require('../lib/delivery-queue');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
@@ -116,20 +117,19 @@ module.exports = async (req, res) => {
       console.error('Verified purchase analytics error:', analyticsError);
     }
 
-    const webhook = process.env.ACTIVEPIECES_WEBHOOK_URL;
-    if (webhook) {
-      try {
-        const wr = await fetch(webhook, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event: 'payment.verified', name: payload.name, email: payload.email, phone: payload.phone,
-            package_id: packageId, product: selectedPackage.name, package_drive_link: selectedPackage.driveLink,
-            amount: payload.amount, currency: 'INR', coupon: payload.coupon, order_id, payment_id })
-        });
-        if (!wr.ok) console.error('Activepieces webhook failed:', wr.status);
-      } catch (webhookError) {
-        console.error('Activepieces webhook error:', webhookError);
-      }
+    // Persist fulfillment before returning success. A scheduled worker retries
+    // delivery until Activepieces accepts the event.
+    const deliveryLink = getPackageDeliveryLink(packageId);
+    if (!deliveryLink || !process.env.ACTIVEPIECES_WEBHOOK_URL) {
+      throw new Error('Package delivery is not configured. Please contact support; no additional payment is required.');
     }
+    await enqueueDelivery({
+      event: 'payment.verified', delivery_id: payment_id, name: payload.name,
+      email: payload.email, phone: payload.phone, package_id: packageId,
+      product: selectedPackage.name, package_drive_link: deliveryLink,
+      amount: payload.amount, currency: 'INR', coupon: payload.coupon,
+      order_id, payment_id, queued_at: Date.now()
+    });
 
     if (couponSnapshot) {
       const current = await getCoupon(couponSnapshot.coupon);

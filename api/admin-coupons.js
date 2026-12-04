@@ -1,10 +1,6 @@
+const { requireAdmin } = require('../lib/admin-auth');
 const { cleanCode, getCoupon, redisGet, redisSet, redisDel } = require('../lib/coupons');
 
-function authorized(req) {
-  const secret = process.env.ADMIN_SECRET;
-  if (!secret) return false;
-  return String(req.headers.authorization || '') === 'Bearer ' + secret;
-}
 
 async function listCoupons() {
   const indexRaw = await redisGet('coupon:index');
@@ -18,7 +14,7 @@ async function listCoupons() {
 }
 
 module.exports = async (req, res) => {
-  if (!authorized(req)) return res.status(401).json({ message: 'Unauthorized.' });
+  if (!await requireAdmin(req, res)) return;
   try {
     if (req.method === 'GET') return res.status(200).json({ coupons: await listCoupons() });
 
