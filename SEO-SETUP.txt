@@ -1,0 +1,32 @@
+PREPVIA SEO SETUP
+=================
+
+Domain configured in the website source: https://prepvia.shop/
+
+Implemented in this source package:
+- Homepage title, description, canonical URL, robots directives and social metadata.
+- Organization, WebSite and Product structured data with the three package prices shown on the website.
+- Dedicated JEE and NEET study-material landing pages with unique content and canonical URLs.
+- robots.txt and sitemap.xml.
+- Admin, checkout and payment-success pages marked noindex/nofollow.
+- Social preview image: og-prepvia.jpg.
+
+BEFORE / AFTER DEPLOYMENT:
+1. Confirm prepvia.shop and www.prepvia.shop redirect consistently to https://prepvia.shop/.
+2. Confirm HTTPS works and these URLs return HTTP 200:
+   https://prepvia.shop/
+   https://prepvia.shop/jee-study-material
+   https://prepvia.shop/neet-study-material
+   https://prepvia.shop/robots.txt
+   https://prepvia.shop/sitemap.xml
+3. Open Google Search Console: https://search.google.com/search-console/
+4. Add the Domain property prepvia.shop and complete DNS TXT verification with your domain DNS provider.
+5. In Search Console > Sitemaps, submit: sitemap.xml
+6. Use URL Inspection to request indexing for the homepage and both landing pages.
+7. Recheck Page indexing and Core Web Vitals reports periodically.
+
+IMPORTANT:
+- DNS verification and Search Console submission require access to the domain/DNS account; they cannot be completed by editing website files alone.
+- Google decides when to crawl, index and rank pages. Indexing and ranking are not guaranteed.
+- Keep page content accurate and useful. Update sitemap URLs if public page URLs change.
+- Do not add a Google verification token unless it is supplied by the verified Search Console property.
