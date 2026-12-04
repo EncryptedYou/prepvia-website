@@ -62,7 +62,7 @@ module.exports = async (req, res) => {
       try { couponSnapshot = JSON.parse(raw); } catch { throw new Error('Invalid coupon order metadata.'); }
       const coupon = await getCoupon(couponSnapshot.coupon);
       if (!coupon) throw new Error('Coupon no longer exists.');
-      if (couponSnapshot.package_id !== packageId || actualAmount !== Number(couponSnapshot.amount)) throw new Error('Coupon order amount mismatch.');
+      if ((couponSnapshot.package_id !== 'all' && couponSnapshot.package_id !== packageId) || actualAmount !== Number(couponSnapshot.amount)) throw new Error('Coupon order amount mismatch.');
       if (actualAmount >= Number(couponSnapshot.base_amount || selectedPackage.amount)) throw new Error('Coupon order amount mismatch.');
 
       couponUsedKey = 'coupon:used:' + couponSnapshot.coupon + ':' + payment_id;

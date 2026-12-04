@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
       const check = validateCoupon(couponRecord);
       if (!check.ok) return res.status(400).json({ message: check.message });
       const allowedPackage = couponRecord.package_id || 'bundle';
-      if (allowedPackage !== selectedPackage.id) return res.status(400).json({ message: `This coupon is not valid for ${selectedPackage.name}.` });
+      if (allowedPackage !== 'all' && allowedPackage !== selectedPackage.id) return res.status(400).json({ message: `This coupon is not valid for ${selectedPackage.name}.` });
 
       const calc = calculateDiscount(couponRecord, selectedPackage.amount);
       discount = calc.discount;

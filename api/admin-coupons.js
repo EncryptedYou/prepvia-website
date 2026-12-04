@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
       const code = cleanCode(body.code);
       const type = body.type === 'percent' ? 'percent' : 'fixed';
       const packageId = String(body.package_id || '');
-      if (!['bundle', 'neet', 'jee'].includes(packageId)) return res.status(400).json({ message: 'Select a valid package for this coupon.' });
+      if (!['all', 'bundle', 'neet', 'jee'].includes(packageId)) return res.status(400).json({ message: 'Select a valid package scope for this coupon.' });
       const discount = Number(body.discount);
       const maxUses = Number(body.maxUses);
       const expiresAt = body.expiresAt ? new Date(body.expiresAt).getTime() : null;
