@@ -1,13 +1,12 @@
+const { requireAdmin } = require('../../lib/admin-auth');
 const redisUrl = process.env.KV_REST_API_URL;
 const redisToken = process.env.KV_REST_API_TOKEN;
-const adminSecret = process.env.ADMIN_SECRET;
 async function redis(command,...args){if(!redisUrl||!redisToken)throw new Error("Redis analytics is not configured.");const path=[command,...args.map(v=>encodeURIComponent(String(v)))].join("/");const r=await fetch(redisUrl.replace(/\/$/,"")+"/"+path,{headers:{Authorization:"Bearer "+redisToken}});if(!r.ok)throw new Error("Redis request failed.");return r.json()}
-function authorized(req){return !!adminSecret&&String(req.headers.authorization||"")==="Bearer "+adminSecret}
 function dayKey(ts){return new Date(ts).toISOString().slice(0,10)}
 function sourceFromEvent(e){const explicit=String(e?.utm_source||"").trim().toLowerCase();if(explicit)return explicit.slice(0,100);try{const ref=e?.referrer?new URL(e.referrer):null;const host=ref?String(ref.hostname||"").toLowerCase().replace(/^www\./,""):"";const cur=String(e?.host||"").toLowerCase().replace(/^www\./,"");if(host&&host!==cur&&host!=="localhost")return host.slice(0,100)}catch(_){}return "direct"}
 function ctaFromEvent(e){if(e?.event!=="buy_click")return "";const cta=String(e?.data?.cta||"").trim();if(["hero","purchase_card","package_preview"].includes(cta))return cta;const id=String(e?.data?.id||"").trim();return id==="heroGetSuccess"?"hero":id==="package-buy-button"?"purchase_card":id==="package-preview-buy"?"package_preview":""}
 module.exports=async(req,res)=>{
- if(!authorized(req))return res.status(401).json({message:"Unauthorized"});
+ if(!await requireAdmin(req,res))return;
  if(req.method!=="POST")return res.status(405).json({message:"Method not allowed"});
  try{
   const confirm=String(req.body?.confirm||"");if(confirm!=="REBUILD_ANALYTICS_DIMENSIONS")return res.status(400).json({message:"Confirmation required. Send confirm=REBUILD_ANALYTICS_DIMENSIONS to run the one-time rebuild."});
