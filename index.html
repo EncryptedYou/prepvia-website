@@ -144,7 +144,7 @@ nav.s{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5);
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .chip{flex:none;height:40px;padding:0 20px;border-radius:99px;border:1px solid var(--bd);background:#fff;font:600 .9rem var(--bf);cursor:pointer;transition:.2s}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.gi{position:relative;border:0;border-radius:var(--r);overflow:hidden;background:var(--bgc);cursor:zoom-in;padding:10px;text-align:left;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
+.gi{position:relative;border:0;border-radius:var(--r);overflow:hidden;background:var(--bgc);cursor:pointer;padding:10px;text-align:left;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}}
 .gi:hover{transform:translateY(-6px);box-shadow:var(--sh)}.gi{display:flex;flex-direction:column}.ov{display:block;overflow:hidden;border-radius:18px;background:#fff;aspect-ratio:3/4;width:100%}.gi img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
 .zm{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-content:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
@@ -157,7 +157,7 @@ nav.s{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5);
 .lgc h3{font:700 1.02rem var(--hd);margin:22px 0 6px}.lgc p{margin:8px 0;font-size:.95rem}.lgc ul{margin:8px 0 8px 20px;padding:0}.lgc li{margin:4px 0;font-size:.95rem}.lgc a{color:var(--pri);text-decoration:underline}
 @media(min-width:700px){.lgm{align-items:center;padding:24px}.lgb{border-radius:26px}.lgc{padding:36px 38px}}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(14,12,24,.94);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}.lb.o{display:flex}
-.lbi{max-width:94vw;max-height:78vh;overflow:auto;border-radius:18px;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);animation:pop .3s both;-webkit-overflow-scrolling:touch}.lbi img{display:block;width:auto;height:auto;max-width:94vw;max-height:78vh;object-fit:contain;cursor:zoom-in}.lbi.z img{max-width:none;max-height:none;width:180vw;cursor:zoom-out}@media(min-width:900px){.lbi.z img{width:1600px}}
+.lbi{max-width:94vw;max-height:78vh;overflow:auto;border-radius:18px;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);animation:pop .3s both;-webkit-overflow-scrolling:touch}.lbi img{display:block;width:auto;height:auto;max-width:94vw;max-height:78vh;object-fit:contain;cursor:default}
 .lbc{display:flex;gap:10px;align-items:center;color:#fff;font-weight:600}#lx{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:101;box-shadow:0 6px 18px rgba(0,0,0,.4)}.lbc button{width:50px;height:50px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-content:center}
 /* about */
 .ab{display:grid;gap:26px;align-items:center}
@@ -528,7 +528,7 @@ body.vm-lock{overflow:hidden}
 <div class="cr">© 2026 PrepVia. All rights reserved.</div></div></footer>
 
 <div class="sb" id="sb"><div><small>JEE & NEET Kit</small><b>₹499</b></div><a class="btn" href="#plans" data-ev="sticky_cta">Get The Kit <svg class="i"><use href="#arrow"/></svg></a></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="lbi" id="lbi"><img id="lbm" alt=""></div><div class="lbc"><button id="lp" aria-label="Previous"><svg class="i"><use href="#left"/></svg></button><span id="lt"></span><button id="ln" aria-label="Next"><svg class="i"><use href="#right"/></svg></button><button id="lz" aria-label="Zoom"><svg class="i"><use href="#search"/></svg></button><button id="lx" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="lbi" id="lbi"><img id="lbm" alt=""></div><div class="lbc"><button id="lp" aria-label="Previous"><svg class="i"><use href="#left"/></svg></button><span id="lt"></span><button id="ln" aria-label="Next"><svg class="i"><use href="#right"/></svg></button><button id="lx" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div></div>
 <div class="vmx" id="videoModal" role="dialog" aria-modal="true" aria-label="PrepVia video player" aria-hidden="true">
   <div class="vp paused" id="vp">
     <video id="popupVideo" playsinline preload="metadata"></video>
@@ -559,7 +559,7 @@ body.vm-lock{overflow:hidden}
 <script>
 /* ===== CONFIG: GitHub asset paths (relative to site root) ===== */
 const MOCKUP='assets/mockup.png';
-const SAMPLES=[['Handwritten Notes','assets/samples/handwritten-notes.png'],['Short Notes','assets/samples/short-notes.png'],['Formula Sheets','assets/samples/formula-sheets.png'],['Mind Maps','assets/samples/mind-maps.png'],['Books','assets/samples/books.png'],['Modules','assets/samples/modules.png']];
+const SAMPLES=[['Handwritten Notes','assets/samples/handwritten-notes.png'],['Short Notes','assets/samples/short-notes.png'],['Formula Sheets','assets/samples/formula-sheets.png'],['Mind Maps','assets/samples/mind-maps.png']];
 const $=s=>document.querySelector(s),ic=(n,x='')=>`<svg class="i" ${x}><use href="#${n}"/></svg>`;
 const prepViaAnalytics=(()=>{
   const endpoint='/api/analytics/event';
@@ -659,20 +659,20 @@ $('#trk').innerHTML=ts.map((t,i)=>`<div class="sl"><div class="tcd" style="${sty
 let ci=0;const per=()=>innerWidth>=1024?3:innerWidth>=640?2:1,mv=d=>{ci=Math.max(0,Math.min(ts.length-per(),ci+d));$('#trk').style.transform=`translateX(-${ci*100/per()}%)`};
 $('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);addEventListener('resize',()=>mv(0));
 /* gallery: real images auto-load from assets/samples/ (name-1.jpg, name-2.png ...) */
-const SLUGS=[['Handwritten Notes','handwritten-notes','sk'],['Short Notes','short-notes','mn'],['Formula Sheets','formula-sheets','pk'],['Mind Maps','mind-maps','lv'],['Books','books','pe'],['Modules','modules','sk']];
+const SLUGS=[['Handwritten Notes','handwritten-notes','sk'],['Short Notes','short-notes','mn'],['Formula Sheets','formula-sheets','pk'],['Mind Maps','mind-maps','lv']];
 const cats=['All',...SLUGS.map(s=>s[0])],phc=['#155eef','#17996a','#d94a42','#6d4ae8','#d9801a','#0891b2'];
 const ph=(c,i)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="#fff"/><rect width="300" height="48" fill="${phc[i]}"/><text x="30" y="31" font-family="sans-serif" font-size="18" font-weight="700" fill="#fff">${c}</text></svg>`);
 const probe=u=>new Promise(r=>{const m=new Image();m.onload=()=>r(u);m.onerror=()=>r(null);m.src=u});
-async function find(slug){const out=[],ex=['jpg','png','webp','jpeg'];for(let i=1;i<=8;i++){let f=null;for(const e of ex){f=await probe(`assets/samples/${slug}-${i}.${e}`);if(f)break}if(!f&&i===1)for(const e of ex){f=await probe(`assets/samples/${slug}.${e}`);if(f)break}if(!f)break;out.push(f)}return out}
+async function find(slug){const out=[],ex=['jpg','png','webp','jpeg'];for(let i=1;i<=2;i++){let f=null;for(const e of ex){f=await probe(`assets/samples/${slug}-${i}.${e}`);if(f)break}if(!f&&i===1)for(const e of ex){f=await probe(`assets/samples/${slug}.${e}`);if(f)break}if(!f)break;out.push(f)}return out}
 let items=[],cat='All',list=[],cur=0,loading=true;
-function draw(){const g=$('#gal');if(loading){g.innerHTML='<i class="skl"></i>'.repeat(6);return}const q=$('#q').value.toLowerCase();list=items.filter(x=>(cat=='All'||x.c==cat)&&x.t.toLowerCase().includes(q));g.innerHTML=list.length?list.map((x,i)=>`<button class="gi" data-i="${i}" style="${sty(x.k)};animation-delay:${i*50}ms" aria-label="Open ${x.t}"><span class="ov"><img loading="lazy" src="${x.src}" alt="${x.t}"></span><span class="t">${x.c}</span></button>`).join(''):'<p class="empty">No samples match. Try another search or category.</p>'}
+function draw(){const g=$('#gal');if(loading){g.innerHTML='<i class="skl"></i>'.repeat(6);return}const q=$('#q').value.toLowerCase();list=items.filter(x=>(cat=='All'||x.c==cat)&&x.t.toLowerCase().includes(q));if(cat=='All'&&list.length>6){const by={};list.forEach(x=>(by[x.c]=by[x.c]||[]).push(x));const pick=new Set(),ks=Object.keys(by);for(let n=0;pick.size<6&&n<2;n++)ks.forEach(k=>{if(pick.size<6&&by[k][n])pick.add(by[k][n])});list=list.filter(x=>pick.has(x));}g.innerHTML=list.length?list.map((x,i)=>`<button class="gi" data-i="${i}" style="${sty(x.k)};animation-delay:${i*50}ms" aria-label="Open ${x.t}"><span class="ov"><img loading="lazy" src="${x.src}" alt="${x.t}"></span><span class="t">${x.c}</span></button>`).join(''):'<p class="empty">No samples match. Try another search or category.</p>'}
 Promise.all(SLUGS.map(s=>find(s[1]))).then(r=>{r.forEach((fs,i)=>fs.forEach((f,j)=>items.push({c:SLUGS[i][0],t:`${SLUGS[i][0]} sample ${j+1}`,src:f,k:SLUGS[i][2]})));if(!items.length){SLUGS.forEach((s,i)=>items.push({c:s[0],t:s[0]+' sample',src:ph(s[0],i),k:s[2]}));}loading=false;draw()});
 $('#chips').innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}">${c}</button>`).join('');
 $('#chips').onclick=e=>{if(!e.target.classList.contains('chip'))return;document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');cat=e.target.textContent;draw();track('gallery_filter',{category:cat})};
 $('#q').oninput=draw;draw();
 const lb=$('#lb'),show=i=>{if(!list.length)return;cur=(i+list.length)%list.length;const x=list[cur];$('#lbi').classList.remove('z');const m=$('#lbm');m.src=x.src;m.alt=x.t;$('#lt').textContent=`${x.c} · ${cur+1}/${list.length}`};
 $('#gal').onclick=e=>{const b=e.target.closest('.gi');if(b){show(+b.dataset.i);lb.classList.add('o');$('#lx').focus();track('gallery_open',{item:list[cur].t})}};
-$('#lp').onclick=()=>show(cur-1);$('#ln').onclick=()=>show(cur+1);$('#lx').onclick=()=>lb.classList.remove('o');$('#lz').onclick=$('#lbm').onclick=()=>$('#lbi').classList.toggle('z');
+$('#lp').onclick=()=>show(cur-1);$('#ln').onclick=()=>show(cur+1);$('#lx').onclick=()=>lb.classList.remove('o');
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('o')};
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
 addEventListener('keydown',e=>{if(!lb.classList.contains('o'))return;if(e.key=='Escape')lb.classList.remove('o');if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
