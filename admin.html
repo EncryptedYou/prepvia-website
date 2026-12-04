@@ -230,7 +230,7 @@ section>*+*{margin-top:18px}
           <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M17.9 17.9A10.5 10.5 0 0112 19C5.6 19 2 12 2 12a18 18 0 015.1-5.9M9.9 5.1A9.7 9.7 0 0112 5c6.4 0 10 7 10 7a18 18 0 01-2.2 3.2M1 1l22 22"/><path d="M14.1 14.1a3 3 0 11-4.2-4.2"/></svg>
         </button></div></div>
-    <label class="remember"><input id="rememberMe" type="checkbox"> <span>Remember me on this device</span></label>
+    <p class="muted sub" style="margin:0 0 14px">Your admin session is stored only until this browser tab is closed.</p>
     <button id="loginBtn">Sign in</button>
     <div id="loginMsg" class="status"></div>
   </div>
@@ -437,13 +437,13 @@ function drawRefCharts(d){
 }
 
 const couponApi='/api/admin-coupons', analyticsApi='/api/analytics/stats', referralApi='/api/admin-referrals', referralStatsApi='/api/referral-stats';
-let secret=sessionStorage.getItem('prepvia_admin_secret')||localStorage.getItem('prepvia_admin_secret')||'';
+let secret=sessionStorage.getItem('prepvia_admin_secret')||'';
 let selectedRange='today', loading=false;
 function auth(){return {Authorization:'Bearer '+secret,'Content-Type':'application/json'}}
 function msg(id,text,type=''){const el=$(id);if(!el)return;el.textContent=text||'';el.className='status '+type}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toastlessSync(t){$('globalSync').textContent=t}
-function clearAuth(){secret='';localStorage.removeItem('prepvia_admin_secret');sessionStorage.removeItem('prepvia_admin_secret')}
+function clearAuth(){secret='';sessionStorage.removeItem('prepvia_admin_secret');}
 function showLogin(){ $('login').classList.remove('hidden'); $('app').classList.add('hidden'); $('secret').value='';$('secret').type='password';$('togglePw').setAttribute('aria-pressed','false');$('togglePw').setAttribute('aria-label','Show password'); $('secret').focus(); }
 function showApp(){ $('login').classList.add('hidden'); $('app').classList.remove('hidden'); lucide.createIcons(); loadAnalytics(); loadCoupons(); loadReferrals(); }
 async function api(url,opts={}){let r;try{r=await fetch(url,{...opts,headers:{...auth(),...(opts.headers||{})},cache:'no-store'});}catch(e){throw new Error('Network error. Check your connection.')}const d=await r.json().catch(()=>({}));if(r.status===401){clearAuth();showLogin();msg('loginMsg','Session expired or admin credentials are invalid.','error');throw new Error('Unauthorized.')}if(!r.ok)throw new Error(d.message||'Request failed.');return d}
@@ -455,7 +455,7 @@ function renderCoupons(cs){const activeCount=cs.filter(c=>!!c.active&&(!c.expire
 window.toggleCoupon=async(code,active)=>{try{await api(couponApi,{method:'PATCH',body:JSON.stringify({code,active})});msg('listMsg',active?'Coupon enabled.':'Coupon disabled.','success');await loadCoupons()}catch(e){if(e.message!=='Unauthorized.')msg('listMsg',e.message,'error')}};
 window.deleteCoupon=async code=>{if(!confirm('Delete '+code+' permanently?'))return;try{await api(couponApi,{method:'DELETE',body:JSON.stringify({code})});msg('listMsg','Coupon deleted.','success');await loadCoupons()}catch(e){if(e.message!=='Unauthorized.')msg('listMsg',e.message,'error')}};
 window.updateLimit=async code=>{const n=Number($('limit-'+code)?.value);if(!Number.isInteger(n)||n<0)return msg('listMsg','Usage limit must be a whole number.','error');try{await api(couponApi,{method:'PATCH',body:JSON.stringify({code,maxUses:n})});msg('listMsg','Usage limit updated.','success');await loadCoupons()}catch(e){if(e.message!=='Unauthorized.')msg('listMsg',e.message,'error')}};
-$('loginBtn').onclick=async()=>{const candidate=$('secret').value.trim();if(!candidate)return msg('loginMsg','Enter admin secret.','error');const b=$('loginBtn');b.disabled=true;b.textContent='Checking…';const old=secret;secret=candidate;try{await api(analyticsApi+'?range=today');sessionStorage.setItem('prepvia_admin_secret',candidate);try{if($('rememberMe').checked)localStorage.setItem('prepvia_admin_secret',candidate);else localStorage.removeItem('prepvia_admin_secret')}catch(_){}msg('loginMsg','');showApp()}catch(e){secret=old;msg('loginMsg',e.message==='Unauthorized.'?'Invalid admin secret.':e.message,'error')}finally{b.disabled=false;b.textContent='Sign in'}};
+$('loginBtn').onclick=async()=>{const candidate=$('secret').value.trim();if(!candidate)return msg('loginMsg','Enter admin secret.','error');const b=$('loginBtn');b.disabled=true;b.textContent='Checking…';const old=secret;secret=candidate;try{await api(analyticsApi+'?range=today');sessionStorage.setItem('prepvia_admin_secret',candidate);msg('loginMsg','');showApp()}catch(e){secret=old;msg('loginMsg',e.message==='Unauthorized.'?'Invalid admin secret.':e.message,'error')}finally{b.disabled=false;b.textContent='Sign in'}};
 $('secret').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
 $('logout').onclick=()=>{clearAuth();showLogin();msg('loginMsg','You have been logged out.','success')};
 function tab(active){[['analyticsTab','analyticsPanel'],['couponsTab','couponsPanel'],['referralsTab','referralsPanel']].forEach(([b,p])=>{$(b).classList.toggle('active',b===active);$(p).classList.toggle('hidden',b!==active)});if(active==='analyticsTab')loadAnalytics();else if(active==='couponsTab')loadCoupons();else if(active==='referralsTab')loadReferrals()}
@@ -660,7 +660,6 @@ document.querySelectorAll('.rangeBtn').forEach(b=>b.onclick=()=>{selectedRange=b
 setInterval(()=>{if(document.hidden||!secret)return;if(!$('analyticsPanel').classList.contains('hidden'))loadAnalytics();else if(!$('couponsPanel').classList.contains('hidden'))loadCoupons();else loadReferrals()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&secret){if(!$('analyticsPanel').classList.contains('hidden'))loadAnalytics();else if(!$('couponsPanel').classList.contains('hidden'))loadCoupons();else loadReferrals()}});
 $('togglePw').onclick=()=>{const s=$('secret'),show=s.type==='password';s.type=show?'text':'password';$('togglePw').setAttribute('aria-pressed',String(show));$('togglePw').setAttribute('aria-label',show?'Hide password':'Show password');s.focus()};
-$('rememberMe').checked=!!localStorage.getItem('prepvia_admin_secret');
 if(secret)showApp();else showLogin();lucide.createIcons();
 })();
 </script>

@@ -1,0 +1,47 @@
+PREPVIA - REQUIRED VERCEL ENVIRONMENT VARIABLES
+
+Keep all values in Vercel > Project > Settings > Environment Variables.
+Do not paste real values into source files or commit a .env file.
+
+Existing variables:
+- ADMIN_SECRET
+- KV_REST_API_URL
+- KV_REST_API_TOKEN
+- RAZORPAY_KEY_ID
+- RAZORPAY_KEY_SECRET
+- ACTIVEPIECES_WEBHOOK_URL
+
+New package delivery secrets (paste the matching Google Drive folder URL as the value):
+- DRIVE_LINK_NEET
+- DRIVE_LINK_JEE
+- DRIVE_LINK_BUNDLE
+
+New scheduled-worker secret:
+- CRON_SECRET (generate a long random secret, at least 32 bytes)
+
+After adding/changing variables, redeploy the Vercel project so serverless functions receive them.
+
+ACTIVEPIECES RELIABLE DELIVERY SETUP
+
+1. Keep your existing Activepieces webhook flow. It receives payment.verified and uses package_drive_link to deliver the correct package.
+2. Make the flow idempotent: use delivery_id (same as payment_id) as a unique key. If that payment_id was already delivered, do not send a duplicate package message/email.
+3. Add a second Activepieces flow with a Schedule Trigger running every 1 minute.
+4. Add an HTTP Request action to that scheduled flow:
+   - Method: POST
+   - URL: https://prepvia.shop/api/process-deliveries
+   - Header: Authorization = Bearer <your CRON_SECRET>
+   - Header: Content-Type = application/json
+   - Body: {}
+5. Save and enable the scheduled flow. It asks PrepVia to retry queued deliveries. Failed webhook deliveries stay in Redis and are retried on the next run.
+6. Set the webhook flow to return a successful HTTP response only after it has accepted the event for processing. For strongest reliability, persist the event in Activepieces/a downstream queue before responding 2xx.
+
+ADMIN LOGIN PROTECTION
+
+The admin APIs now apply a server-side Redis rate limit: 5 failed attempts per IP per 15-minute window. A 6th failed attempt receives HTTP 429 and Retry-After. Redis must be configured for this protection to operate; if Redis is unavailable, admin login fails closed with HTTP 503.
+
+SECURITY NOTES
+
+- Keep Google Drive folders set to Viewer for recipients, not Editor.
+- Anyone who receives a Google Drive folder link may be able to forward it. Environment variables hide the links from your public GitHub source; they do not make a public-share Drive folder individually authenticated.
+- Never share ADMIN_SECRET, CRON_SECRET, Redis tokens, Razorpay secret, or Activepieces webhook URL.
+- Rotate any secret that has ever been committed to a public repository.
