@@ -146,9 +146,9 @@ nav.s{background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.5);
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .gi{position:relative;border:0;border-radius:var(--r);overflow:hidden;background:var(--bgc);cursor:zoom-in;padding:10px;text-align:left;transition:transform .3s,box-shadow .3s;animation:pop .5s both}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}}
-.gi:hover{transform:translateY(-6px);box-shadow:var(--sh)}.ov{display:block;overflow:hidden;border-radius:18px}.gi img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;background:#fff;transition:transform .5s}.gi:hover img{transform:scale(1.08)}
+.gi:hover{transform:translateY(-6px);box-shadow:var(--sh)}.gi{display:flex;flex-direction:column}.ov{display:block;overflow:hidden;border-radius:18px;background:#fff;aspect-ratio:3/4;width:100%}.gi img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
 .zm{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-content:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
-.gi .t{display:block;padding:10px 6px 4px;font:700 .9rem var(--hd)}.empty{grid-column:1/-1;color:var(--tx2);text-align:center;padding:28px}
+.gi .t{display:block;padding:10px 6px 4px;margin-top:auto;font:700 .9rem var(--hd)}.empty{grid-column:1/-1;color:var(--tx2);text-align:center;padding:28px}
 .lgm{position:fixed;inset:0;z-index:120;background:rgba(14,12,24,.7);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}.lgm.o{display:flex}
 .lgb{position:relative;background:#fff;color:var(--ink);width:100%;max-width:760px;max-height:92vh;border-radius:26px 26px 0 0;display:flex;animation:pop .3s both}
 .lgc{overflow:auto;-webkit-overflow-scrolling:touch;padding:30px 22px calc(34px + env(safe-area-inset-bottom,0px));width:100%;overscroll-behavior:contain}
@@ -633,7 +633,18 @@ $('#rg').innerHTML=res.map((r,i)=>r[4]?`<div class="rc rv ${r[4]==='dark'?'handb
 $('#rel').innerHTML=`<div class="preview-note"><span class="pn-icon">${ic('folder')}</span><div><b>Everything in one library</b><small>Books, notes, PYQs and more — neatly organised.</small></div><span class="pn-tag">50GB+</span></div><div class="preview-note"><span class="pn-icon"><svg class="i"><use href="#target"/></svg></span><div><b>Made for JEE + NEET</b><small>Exam-focused resources for Class 11 &amp; 12.</small></div><span class="pn-tag">2 Exams</span></div><div class="preview-note"><span class="pn-icon">${ic('zap')}</span><div><b>Start preparing instantly</b><small>One convenient place. Less searching, more studying.</small></div><span class="pn-tag">Instant</span></div>`
 const wy=[['layers','All-in-one study kit','Every resource in a single package.','sk'],['clock','Time-saving resources','Skip the hunt, start studying.','pe'],['target','Exam-focused content','Built around JEE and NEET syllabi.','pk'],['phone','Easy accessibility','Open on phone, tablet or laptop.','mn'],['zap','Instant digital delivery','Access lands in your inbox.','lv'],['head','Dedicated support','Reach us on email or Telegram.','pk']];
 $('#wg').innerHTML=wy.map((w,i)=>`<div class="wc rv" style="${sty(w[3])};transition-delay:${(i%3)*80}ms"><span class="ib">${ic(w[0])}</span><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('')
-const fq=[['What is included in the PrepVia Package?','50GB+ of reference books, PYQs, handwritten and short notes, mind maps, handbooks, test series, institute modules and formula sheets.'],['How will I receive the package after payment?','Access is sent to your email right after payment.'],['Is this useful for both JEE and NEET?','Yes. It covers both exams.'],['Which classes does it cover?','Class 11 and Class 12.'],['Is there any validity or expiry?','Add your validity policy here.'],['Can I get a refund if I\'m not satisfied?','Add your refund policy here.']];
+const fq=[
+['What is included in the PrepVia Package?','50GB+ of reference books, PYQs, handwritten and short notes, mind maps, handbooks, test series, institute modules and formula sheets. Available content depends on the package you purchase.'],
+['How will I receive the package after payment?','All products are delivered digitally. After checkout, a Google Drive link to your study material is sent to the email address you provided, so please enter a valid email. No physical products are shipped.'],
+['Is this useful for both JEE and NEET?','Yes. It covers both exams.'],
+['Which classes does it cover?','Class 11 and Class 12.'],
+['Is it a one-time payment?','Yes. All prices are in Indian Rupees (INR) and you pay once at checkout. Your order is confirmed after successful payment verification.'],
+['Can I get a refund if I\'m not satisfied?','Since our products are digital and delivered right after payment, purchases are generally final. Refunds may be considered for duplicate payments, successful payment with no delivery, unresolved defective delivery or unauthorized transactions. Please read our <a href="#refunds" data-lg>Refund & Cancellation Policy</a> before buying.'],
+['Money was deducted but I did not get my order. What should I do?','Email us at <a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a> with your name, registered email, order ID and transaction reference. We will investigate and help resolve it.'],
+['Can I share or resell the materials?','No. Resources are for your personal educational use only. Reselling, redistributing or publicly sharing the Drive link is not allowed. See our <a href="#terms" data-lg>Terms & Conditions</a>.'],
+['Does PrepVia guarantee results or selection?','No. PrepVia provides supplementary study resources and does not guarantee exam results, ranks or admissions. We are not affiliated with NTA, CBSE or any coaching institute.'],
+['How can I contact support?','Email <a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a> or message us on <a href="https://t.me/PrepViaSupport" rel="noopener">Telegram</a>.']
+];
 $('#fq').innerHTML=fq.map(f=>`<details><summary>${f[0]}</summary><div class="fa"><div><p>${f[1]}</p></div></div></details>`).join('');
 /* Student testimonials supplied for this page */
 const ts=[
