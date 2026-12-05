@@ -51,14 +51,14 @@
       "offers": [
         {"@type": "Offer", "name": "JEE Package", "price": "249", "priceCurrency": "INR", "url": "https://prepvia.shop/#plans", "availability": "https://schema.org/InStock"},
         {"@type": "Offer", "name": "NEET Package", "price": "249", "priceCurrency": "INR", "url": "https://prepvia.shop/#plans", "availability": "https://schema.org/InStock"},
-        {"@type": "Offer", "name": "JEE and NEET + Extra Package", "price": "499", "priceCurrency": "INR", "url": "https://prepvia.shop/#plans", "availability": "https://schema.org/InStock"}
+        {"@type": "Offer", "name": "JEE and NEET + Extra (Class 11th + 12th) Package", "price": "499", "priceCurrency": "INR", "url": "https://prepvia.shop/#plans", "availability": "https://schema.org/InStock"}
       ]
     }
   ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--cream:#faf6f0;--cream2:#f3ece2;--pri:#155eef;--acc:#3b82f6;--ink:#17171c;--tx2:#6b6b78;--bd:#e8dfd2;--d1:#212121;--d3:#303030;--dt2:#bdbdbd;--r:22px;
 --pk:#f7d0ce;--pk2:#d94a42;--pe:#fbdcb4;--pe2:#d9801a;--lv:#d6cffb;--lv2:#6d4ae8;--mn:#c3ebd5;--mn2:#17996a;--sk:#cde0fb;--sk2:#155eef;
@@ -207,14 +207,15 @@ footer{background:var(--d1);color:var(--dt2);padding:60px 0 26px;margin-top:-1px
 .soc{display:flex;gap:10px;margin-top:18px}.soc a{width:44px;height:44px;border-radius:50%;background:var(--d3);display:grid;place-content:center;color:#fff}.soc a:hover{background:var(--pri)}
 .cr{border-top:1px solid #3d3d3d;margin-top:34px;padding-top:20px;font-size:.88rem}
 .sb{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:99px;box-shadow:0 18px 40px -14px rgba(40,20,0,.45);padding:7px 7px 7px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(170%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.sb.v{transform:none}.sb small{display:block;color:var(--tx2);font-size:.74rem;line-height:1.2}.sb b{font:700 1.25rem var(--nm)}.sb s{color:var(--tx2);font-size:.9rem;margin-left:6px}.sb .btn{height:44px;padding:0 18px;font-size:.88rem}
+.sb.v{transform:none}.sb small{display:block;color:var(--tx2);font-size:.74rem;line-height:1.2}.sb b{font:700 1.25rem var(--nm);line-height:1.2}.sb s{color:var(--tx2);font-size:.9rem;margin-left:6px}.sb .btn{height:44px;padding:0 16px;font-size:.86rem;gap:6px}
+@media(max-width:380px){.sb{padding-left:14px;gap:8px}.sb small{font-size:.7rem}.sb b{font-size:1.1rem}.sb .btn{padding:0 13px;font-size:.82rem}}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));translate:-50% 16px;background:rgba(23,23,28,.94);backdrop-filter:blur(8px);color:#fff;padding:8px 16px 8px 9px;border-radius:99px;opacity:0;transition:.3s;z-index:120;pointer-events:none;font:600 .8rem var(--bf);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}.toast::before{content:"✓";width:20px;height:20px;border-radius:50%;background:#22c55e;display:grid;place-content:center;font-size:.7rem;flex:none}.toast.o{opacity:1;translate:-50% 0}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 .rc::after{content:"";position:absolute;right:-26px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.45);transition:transform .5s}.rc:hover::after{transform:scale(1.5)}.rc>*{position:relative;z-index:1}.rc.more::after{background:rgba(255,255,255,.07)}.wc,.step,.tcd{box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}.hero h1{font-family:var(--hd);font-weight:800;letter-spacing:-.035em;line-height:1.12}.hero h1 em{position:relative;white-space:nowrap}.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.1em;border-radius:99px;background:linear-gradient(90deg,#155eef,#a78bfa);opacity:.4}
 .aur{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.aur::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 125%,rgba(250,246,240,.95),transparent 55%)}.aur i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6;will-change:transform;animation:orb 18s ease-in-out infinite}
 .aur i:nth-child(1){width:360px;height:360px;background:#3b82f6;top:-120px;left:-80px}.aur i:nth-child(2){width:320px;height:320px;background:#a78bfa;top:8%;right:-100px;animation-delay:-6s;animation-duration:22s}.aur i:nth-child(3){width:300px;height:300px;background:#6366f1;bottom:-140px;left:30%;animation-delay:-11s}.aur i:nth-child(4){width:220px;height:220px;background:#38bdf8;bottom:12%;right:22%;animation-delay:-3s;animation-duration:16s;opacity:.5}
 @keyframes orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.15)}66%{transform:translate(-40px,60px) scale(.9)}}@keyframes gbg{50%{background-position:100% 100%}}
-.logo{flex:none;white-space:nowrap}.nr{flex:none}.sb small{white-space:nowrap}.sb .btn{flex:none}.sb{min-height:62px}
+.logo{flex:none;white-space:nowrap}.nr{flex:none}.sb small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sb>div{min-width:0;flex:1 1 auto}.sb .btn{flex:none;white-space:nowrap}.sb{min-height:62px}
 @media(max-width:400px){.logo{font-size:1.08rem;gap:6px}.lg{width:30px;height:30px}.nb{padding:0 6px 0 10px}.nr .btn.sm{padding:0 12px;font-size:.78rem;height:38px}.nr .btn.sm .i{display:none}.burger{width:38px;height:38px;margin-left:6px}}
 .sc>*{position:relative;z-index:1}.mini{gap:8px}.mini .sc{padding:14px 12px;border-radius:18px}.mini .sc::after{width:90px;height:90px;right:-30px;bottom:-34px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.45),transparent 70%)}.mini .sc b{font-size:1.15rem;white-space:nowrap}.mini .sc span.l{font-size:.74rem;line-height:1.3;margin-top:6px}
 .mk{--hl:#cde0fb;background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 .12em;border-radius:3px;font-weight:700;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}.mk.b{--hl:#cde0fb}.mk.p{--hl:#f7d0ce}.mk.y{--hl:#fbdcb4}.mk.g{--hl:#c3ebd5}.mk.v{--hl:#d6cffb}
@@ -401,6 +402,24 @@ body.vm-lock{overflow:hidden}
  .pdots,.parr,.pl-note{display:none}
 }
 @media(prefers-reduced-motion:reduce){.plc,.pdots button{transition:none}}
+
+.cpn-note{margin-top:-12px;font-size:.82rem;font-weight:600;line-height:1.45}
+.btn.busy,.pb.busy{opacity:.75;pointer-events:none}
+.spm{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(15,15,22,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.spm.o{opacity:1;visibility:visible;transition-delay:0s}
+.spb{position:relative;width:min(400px,100%);background:#fff;color:#17171c;border-radius:26px;padding:30px 24px 24px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:translateY(16px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.spm.o .spb{transform:none}
+.spx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f1eee8;color:#17171c;cursor:pointer;display:grid;place-items:center}
+.spi{width:60px;height:60px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:#d6cffb;color:#6d4ae8}
+.spb h3{font:800 1.2rem var(--hd);letter-spacing:-.02em;margin-bottom:8px}
+.spb p{color:#6b6b78;font-size:.93rem;line-height:1.5;margin-bottom:20px}
+.spgo{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:99px;background:#17171c;color:#fff;font:700 .95rem var(--hd);text-decoration:none;transition:transform .2s,background .2s}
+.spgo:hover{background:#6d4ae8;transform:translateY(-2px)}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+#code{-webkit-user-select:all;user-select:all}
+img,video,svg{-webkit-user-drag:none;-webkit-touch-callout:none}
+@media print{body{display:none!important}}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -459,7 +478,7 @@ body.vm-lock{overflow:hidden}
 <section id="package"><div class="wrap"><div class="c rv"><span class="kick"><svg class="i"><use href="#folder"/></svg>Inside the kit</span><h2>What's inside the package?</h2><p class="sub">Ten resource types, organised for Class 11 and 12.</p></div><div class="rg" id="rg"></div></div></section>
 
 <section class="dark" id="preview"><div class="glow" style="background:#6d4ae8;top:-140px;left:-120px"></div><div class="wrap"><div class="rv"><span class="kick"><svg class="i"><use href="#eye"/></svg>Watch</span><h2>Package video preview</h2><p class="sub">Take a quick look inside the PrepVia Resources Kit.</p></div>
-<div class="vg rv"><div class="vid ambient" id="vid"><video id="vv" playsinline muted autoplay loop preload="auto"></video><div class="vgl"></div><div class="vt"><h3 id="vtt">Explore the PrepVia Study Kit</h3></div><button class="pl" id="pb" aria-label="Play video with sound"><svg class="i" style="width:27px;height:27px"><use href="#play"/></svg></button></div><div class="rel" id="rel"></div></div></div></section>
+<div class="vg rv"><div class="vid ambient" id="vid"><video id="vv" playsinline muted loop preload="none" controlsList="nodownload noremoteplayback" disablePictureInPicture></video><div class="vgl"></div><button class="pl" id="pb" aria-label="Play video with sound"><svg class="i" style="width:27px;height:27px"><use href="#play"/></svg></button></div><div class="rel" id="rel"></div></div></div></section>
 
 <section class="sand" id="media"><div class="wrap"><div class="rv"><span class="kick"><svg class="i"><use href="#cam"/></svg>Samples</span><h2>Media previews</h2><p class="sub">Tap any sample to zoom, then use the arrows to browse.</p></div>
 <div class="tools"><div class="sw"><svg class="i"><use href="#search"/></svg><input class="search" id="q" type="search" placeholder="Search samples" aria-label="Search samples"></div><div class="chips" id="chips"></div></div>
@@ -479,17 +498,17 @@ body.vm-lock{overflow:hidden}
 <article class="plc" data-id="neet" tabindex="0" role="radio" aria-checked="false" aria-label="NEET Package plan, ₹249">
 <div class="pn">NEET Package</div><p class="pd">Focused on NEET aspirants</p>
 <div class="pp"><b>₹249</b><span>one-time</span></div>
-<ul class="pf2"><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span><b>Up to 20GB</b> NEET resources</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Handwritten Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Short Notes</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>JEE resources</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Extra resources pack</span></li></ul><p class="pz">Everything a NEET aspirant needs to learn, revise and practise in one tidy package.</p>
+<ul class="pf2"><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span><b>Up to 20GB</b> NEET resources</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Handwritten Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Short Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>PYQs, Modules, Mind Maps, Handbooks Etc.</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>JEE resources</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Extra resources pack</span></li></ul><p class="pz">Everything a NEET aspirant needs to learn, revise and practise in one tidy package.</p>
 <button class="pb" type="button" data-label="NEET Package">Choose</button></article>
-<article class="plc sel" data-id="bundle" tabindex="0" role="radio" aria-checked="true" aria-label="JEE &amp; NEET + Extra plan, ₹499">
-<div class="pn">JEE &amp; NEET + Extra</div><p class="pd">Complete library for both exams</p>
+<article class="plc sel" data-id="bundle" tabindex="0" role="radio" aria-checked="true" aria-label="JEE &amp; NEET + Extra (Class 11th + 12th) plan, ₹499">
+<div class="pn">JEE &amp; NEET + Extra (Class 11th + 12th)</div><p class="pd">Complete library for both exams</p>
 <div class="pp"><b>₹499</b><span>one-time</span><span class="stk">Most popular</span></div>
 <ul class="pf2"><li class="hl"><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span><b>50GB+</b> JEE &amp; NEET resources</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Handwritten Notes + Short Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Chapter-wise PYQs &amp; test series</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Books, modules, mind maps &amp; formula sheets</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Extra resources included</span></li></ul><p class="pz">Our complete kit: both exams, every resource type, plus bonus extras. The smartest choice if you want everything.</p>
-<button class="pb" type="button" data-label="JEE &amp; NEET + Extra">Choose</button></article>
+<button class="pb" type="button" data-label="JEE &amp; NEET + Extra (Class 11th + 12th)">Choose</button></article>
 <article class="plc" data-id="jee" tabindex="0" role="radio" aria-checked="false" aria-label="JEE Package plan, ₹249">
 <div class="pn">JEE Package</div><p class="pd">Focused on JEE aspirants</p>
 <div class="pp"><b>₹249</b><span>one-time</span></div>
-<ul class="pf2"><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span><b>25GB</b> JEE resources</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Handwritten Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Short Notes</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>NEET resources</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Extra resources pack</span></li></ul><p class="pz">A focused JEE library covering concepts, revision and practice, without the extras you do not need.</p>
+<ul class="pf2"><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span><b>25GB</b> JEE resources</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Handwritten Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>Short Notes</span></li><li class=""><svg class="y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><span>PYQs, Modules, Mind Maps, Handbooks Etc.</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>NEET resources</span></li><li class="no"><svg class="n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Extra resources pack</span></li></ul><p class="pz">A focused JEE library covering concepts, revision and practice, without the extras you do not need.</p>
 <button class="pb" type="button" data-label="JEE Package">Choose</button></article>
 </div></div>
 <div class="pdots" id="plDots"></div>
@@ -509,7 +528,7 @@ body.vm-lock{overflow:hidden}
 <section class="dark" id="pricing"><div class="glow" style="background:#a78bfa;top:-100px;left:50%;translate:-50% 0"></div><div class="wrap c" style="position:relative"><div class="rv"><span class="kick"><svg class="i"><use href="#tag"/></svg>Limited offer</span><h2>Get the complete PrepVia kit today</h2></div>
 <div class="pc rv"><div class="pi"><div class="now">₹499</div>
 <div class="cp"><code id="code">PREPVIA50</code><button id="cpy"><svg class="i"><use href="#copy"/></svg>Copy</button></div>
-<p class="off">Get ₹50 OFF for the first 3 students.</p><a class="btn" href="#plans" data-ev="pricing_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a>
+<p class="off">Get ₹50 OFF for the first 3 students.</p><p class="off cpn-note">This coupon is only applicable for JEE &amp; NEET + Extra (Class 11th + 12th) Package.</p><a class="btn" href="#plans" data-ev="pricing_cta">Get The Complete Kit <svg class="i"><use href="#cart"/></svg></a>
 <div class="pf"><span><svg class="i"><use href="#shield"/></svg>Secure purchase</span><span><svg class="i"><use href="#zap"/></svg>Instant access</span><span><svg class="i"><use href="#head"/></svg>Support</span></div></div></div></div></section>
 
 <section id="faqs"><div class="wrap"><div class="c rv"><span class="kick"><svg class="i"><use href="#note"/></svg>FAQs</span><h2>Frequently asked questions</h2></div><div class="fq" id="fq"></div></div></section>
@@ -521,18 +540,18 @@ body.vm-lock{overflow:hidden}
 <template id="lg-dmca"><h2>DMCA &amp; Copyright Policy</h2><p class="lgd">Last updated: 4 December 2026</p><p>PrepVia respects the intellectual property rights of authors, publishers, educators and content creators. We do not support unauthorized copying, distribution or use of copyrighted materials.</p><h3>1. Copyright Ownership</h3><p>All original content, branding, logos, graphics and website designs created by PrepVia belong to their respective owners and are protected by applicable intellectual property laws.</p><p>Third-party materials remain the property of their respective copyright holders.</p><h3>2. Educational Resources</h3><p>PrepVia provides educational resources such as notes, reference materials, PYQs, formula sheets and study modules.</p><p>We do not claim ownership of third-party content unless we have the necessary rights or authorization.</p><h3>3. Reporting Copyright Infringement</h3><p>If you believe that any material available on prepvia.shop infringes your copyright, you can submit a written complaint to us.</p><p>Your complaint should include:</p><ul><li>Your full name and contact information.</li><li>Identification of the copyrighted work.</li><li>The URL or location of the allegedly infringing material.</li><li>Proof of copyright ownership or authorization.</li><li>A brief explanation of the infringement.</li><li>A declaration that the information provided is accurate.</li></ul><h3>4. Review and Removal</h3><p>After receiving a valid complaint, we will review the reported material and may remove or restrict access to it where appropriate under applicable law.</p><p>We may request additional information before taking action.</p><h3>5. Counter-Notification</h3><p>If you believe that your content was removed incorrectly, you may contact us with an explanation and supporting evidence. We will review your request and take appropriate action.</p><h3>6. Repeat Infringement</h3><p>PrepVia does not permit repeated unauthorized distribution of copyrighted materials. We reserve the right to restrict access or take appropriate action against users involved in repeated violations, subject to applicable law.</p><h3>7. Contact for Copyright Complaints</h3><p>For copyright-related concerns, takedown requests or intellectual property complaints:</p><p>Website: <a href="https://prepvia.shop">prepvia.shop</a></p><p>Email: <a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a></p><p>Subject: Copyright / DMCA Takedown Request</p><p>We aim to review all genuine copyright complaints and address them in accordance with applicable Indian copyright laws.</p><p>PrepVia reserves the right to update this policy when necessary.</p></template>
 <template id="lg-refunds"><h2>Refund &amp; Cancellation Policy</h2><p class="lgd">Last updated: 4 December 2026</p><p>At PrepVia, we aim to provide a smooth and reliable purchasing experience. This policy explains the conditions under which refunds and cancellations may be requested for purchases made through prepvia.shop.</p><h3>1. Digital Products</h3><p>All PrepVia products are delivered digitally through email or secure download links. No physical products are shipped unless specifically mentioned.</p><h3>2. Refund Policy</h3><p>Since our products are digital and may be delivered immediately after successful payment, all purchases are generally considered final.</p><p>However, refunds may be considered in the following situations:</p><ul><li>Duplicate payments for the same order.</li><li>Successful payment but product not delivered.</li><li>Incorrect or defective digital product delivery that cannot be resolved.</li><li>Unauthorized transactions, after verification.</li><li>Other circumstances where a refund is required by applicable law.</li></ul><h3>3. Non-Refundable Situations</h3><p>Refunds are generally not available in the following situations:</p><ul><li>The purchased package has been successfully delivered and accessed.</li><li>You have downloaded the purchased resources.</li><li>You selected the wrong package during checkout.</li><li>You changed your mind after purchase.</li><li>You are unable to access resources due to your device or internet connection.</li></ul><p>These conditions do not override any mandatory consumer rights under applicable law.</p><h3>4. Failed Transactions</h3><p>If money is deducted but your order is not confirmed, please contact our support team with your transaction details. We will investigate the issue and assist with the appropriate resolution.</p><h3>5. Refund Processing</h3><p>Approved refunds will be initiated through the applicable payment method or payment provider.</p><p>The time taken for the amount to appear in your account depends on your bank or payment provider.</p><h3>6. How to Request a Refund</h3><p>To request a refund, contact us with the following details:</p><ul><li>Full Name.</li><li>Registered Email Address.</li><li>Order ID.</li><li>Transaction Reference.</li><li>Reason for Refund.</li></ul><p>Our team will review your request and respond accordingly.</p><h3>7. Contact Us</h3><p>For refund-related queries and assistance:</p><p>Website: <a href="https://prepvia.shop">prepvia.shop</a></p><p>Email: <a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a></p><p>PrepVia reserves the right to update this policy when necessary. Any changes will be published on this page.</p></template>
 <div class="lgm" id="lgm" role="dialog" aria-modal="true" aria-label="Legal" aria-hidden="true"><div class="lgb"><button class="lgx" id="lgx" aria-label="Close"><svg class="i"><use href="#x"/></svg></button><div class="lgc" id="lgc"></div></div></div>
-<footer><div class="wrap"><div class="fg"><div><a class="logo" href="#home"><img class="lg" alt="" width="34" height="34">PrepVia</a><p style="margin-top:12px">Stop Searching, Start Preparing.</p><div class="soc"><a href="https://t.me/PrepViaSupport" aria-label="Telegram" rel="noopener"><svg class="i"><use href="#send"/></svg></a><a href="mailto:prepvia.edu@gmail.com" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a></div></div>
+<footer><div class="wrap"><div class="fg"><div><a class="logo" href="#home"><img class="lg" alt="" width="34" height="34">PrepVia</a><p style="margin-top:12px">Stop Searching, Start Preparing.</p><div class="soc"><a href="https://t.me/PrepViaSupport" data-support aria-label="Telegram" rel="noopener"><svg class="i"><use href="#send"/></svg></a><a href="mailto:prepvia.edu@gmail.com" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a></div></div>
 <div><h3>Quick links</h3><ul><li><a href="#home">Home</a></li><li><a href="#package">Package</a></li><li><a href="#preview">Preview</a></li><li><a href="#faqs">FAQs</a></li><li><a href="/jee-study-material">JEE Study Material</a></li><li><a href="/neet-study-material">NEET Study Material</a></li></ul></div>
-<div><h3>Support</h3><ul><li><a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a></li><li><a href="https://t.me/PrepViaSupport" rel="noopener">Telegram</a></li></ul></div>
+<div><h3>Support</h3><ul><li><a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a></li><li><a href="https://t.me/PrepViaSupport" data-support rel="noopener">Telegram</a></li></ul></div>
 <div><h3>Legal</h3><ul><li><a href="#terms" data-lg>Terms &amp; Conditions</a></li><li><a href="#privacy" data-lg>Privacy Policy</a></li><li><a href="#dmca" data-lg>DMCA</a></li><li><a href="#refunds" data-lg>Refunds</a></li></ul></div></div>
-<div class="cr">© 2026 PrepVia. All rights reserved.</div></div></footer>
+<div class="cr">Not affiliated with the National Testing Agency (NTA).</div></div></footer>
 
 <div class="sb" id="sb"><div><small>JEE & NEET Kit</small><b>₹499</b></div><a class="btn" href="#plans" data-ev="sticky_cta">Get The Kit <svg class="i"><use href="#arrow"/></svg></a></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="lbi" id="lbi"><img id="lbm" alt=""></div><div class="lbc"><button id="lp" aria-label="Previous"><svg class="i"><use href="#left"/></svg></button><span id="lt"></span><button id="ln" aria-label="Next"><svg class="i"><use href="#right"/></svg></button><button id="lx" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><div class="lbi" id="lbi"><img id="lbm" alt="" loading="lazy" decoding="async"></div><div class="lbc"><button id="lp" aria-label="Previous"><svg class="i"><use href="#left"/></svg></button><span id="lt"></span><button id="ln" aria-label="Next"><svg class="i"><use href="#right"/></svg></button><button id="lx" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div></div>
 <div class="vmx" id="videoModal" role="dialog" aria-modal="true" aria-label="PrepVia video player" aria-hidden="true">
   <div class="vp paused" id="vp">
-    <video id="popupVideo" playsinline preload="metadata"></video>
-    <div class="vp-top"><div class="vp-title"><em>PREVIEW</em><span>Explore the PrepVia Study Kit</span></div>
+    <video id="popupVideo" playsinline preload="none" controlsList="nodownload noremoteplayback" disablePictureInPicture></video>
+    <div class="vp-top"><div class="vp-title"><em>PREVIEW</em></div>
       <button class="vp-btn vp-close" id="vpClose" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
     <div class="vp-flash l" id="flL">-10s</div><div class="vp-flash r" id="flR">+10s</div>
     <div class="vp-spin"></div>
@@ -555,6 +574,13 @@ body.vm-lock{overflow:hidden}
 </div>
   </div>
 </div>
+<div class="spm" id="spm" role="dialog" aria-modal="true" aria-labelledby="spt" aria-hidden="true"><div class="spb">
+<button class="spx" id="spx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+<div class="spi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></div>
+<h3 id="spt">Contact Support</h3>
+<p>Have a question or facing a payment issue? Message our support team on Telegram and we will help you out.</p>
+<a class="spgo" id="spgo" href="https://t.me/PrepViaSupport" target="_blank" rel="noopener noreferrer">Contact Support on Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* ===== CONFIG: GitHub asset paths (relative to site root) ===== */
@@ -643,19 +669,19 @@ const fq=[
 ['Money was deducted but I did not get my order. What should I do?','Email us at <a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a> with your name, registered email, order ID and transaction reference. We will investigate and help resolve it.'],
 ['Can I share or resell the materials?','No. Resources are for your personal educational use only. Reselling, redistributing or publicly sharing the Drive link is not allowed. See our <a href="#terms" data-lg>Terms & Conditions</a>.'],
 ['Does PrepVia guarantee results or selection?','No. PrepVia provides supplementary study resources and does not guarantee exam results, ranks or admissions. We are not affiliated with NTA, CBSE or any coaching institute.'],
-['How can I contact support?','Email <a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a> or message us on <a href="https://t.me/PrepViaSupport" rel="noopener">Telegram</a>.']
+['How can I contact support?','Email <a href="mailto:prepvia.edu@gmail.com">prepvia.edu@gmail.com</a> or message us on <a href="https://t.me/PrepViaSupport" data-support rel="noopener">Telegram</a>.']
 ];
 $('#fq').innerHTML=fq.map(f=>`<details><summary>${f[0]}</summary><div class="fa"><div><p>${f[1]}</p></div></div></details>`).join('');
 /* Student testimonials supplied for this page */
 const ts=[
-{n:'Rahul Sharma',t:`Honestly, it's quite helpful. I found almost all the study materials I was looking for in one place. Saves a lot of time!`,k:'pk'},
-{n:'Priya Verma',t:`Didn't expect this much content at ₹249. The notes, PYQs and formula sheets are especially useful for revision.`,k:'lv'},
-{n:'Aman Singh',t:'Really convenient for JEE preparation. Instead of searching different websites for everything, I can access most resources here.',k:'mn'},
-{n:'Sneha Patel',t:'Good collection of books and study materials. I personally liked the short notes and mind maps. Worth checking out!',k:'pe'},
-{n:'Karan Mehta',t:'Everything is organised properly, and the collection is pretty good. Definitely makes preparation easier.',k:'sk'},
-{n:'Anjali Gupta',t:'Affordable and useful for NEET preparation. Having notes, question papers and practice materials together is a big plus!',k:'pk'}
+{n:'Rahul Sharma',e:'JEE Mains 2027 Student',t:`Honestly, it's quite helpful. I found almost all the study materials I was looking for in one place. Saves a lot of time!`,k:'pk'},
+{n:'Priya Verma',e:'NEET 2027 Student',t:`Didn't expect this much content at ₹249. The notes, PYQs and formula sheets are especially useful for revision.`,k:'lv'},
+{n:'Aman Singh',e:'JEE Advanced 2027 Student',t:'Really convenient for JEE preparation. Instead of searching different websites for everything, I can access most resources here.',k:'mn'},
+{n:'Sneha Patel',e:'NEET 2027 Student',t:'Good collection of books and study materials. I personally liked the short notes and mind maps. Worth checking out!',k:'pe'},
+{n:'Karan Mehta',e:'JEE Mains 2027 Student',t:'Everything is organised properly, and the collection is pretty good. Definitely makes preparation easier.',k:'sk'},
+{n:'Anjali Gupta',e:'NEET 2027 Student',t:'Affordable and useful for NEET preparation. Having notes, question papers and practice materials together is a big plus!',k:'pk'}
 ];
-$('#trk').innerHTML=ts.map((t,i)=>`<div class="sl"><div class="tcd" style="${sty(t.k)}"><span class="q">”</span><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="tq">${t.t}</p><div class="who"><span class="av">${t.n.split(' ').map(x=>x[0]).join('')}</span><div><b>${t.n}</b><div style="font-size:.85rem;color:#4a4a55">Student review</div></div></div></div></div>`).join('')
+$('#trk').innerHTML=ts.map((t,i)=>`<div class="sl"><div class="tcd" style="${sty(t.k)}"><span class="q">”</span><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p class="tq">${t.t}</p><div class="who"><span class="av">${t.n.split(' ').map(x=>x[0]).join('')}</span><div><b>${t.n}</b><div style="font-size:.85rem;color:#4a4a55">${t.e}</div></div></div></div></div>`).join('')
 let ci=0;const per=()=>innerWidth>=1024?3:innerWidth>=640?2:1,mv=d=>{ci=Math.max(0,Math.min(ts.length-per(),ci+d));$('#trk').style.transform=`translateX(-${ci*100/per()}%)`};
 $('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);addEventListener('resize',()=>mv(0));
 /* gallery: real images auto-load from assets/samples/ (name-1.jpg, name-2.png ...) */
@@ -666,7 +692,8 @@ const probe=u=>new Promise(r=>{const m=new Image();m.onload=()=>r(u);m.onerror=(
 async function find(slug){const out=[],ex=['jpg','png','webp','jpeg'];for(let i=1;i<=8;i++){let f=null;for(const e of ex){f=await probe(`assets/samples/${slug}-${i}.${e}`);if(f)break}if(!f&&i===1)for(const e of ex){f=await probe(`assets/samples/${slug}.${e}`);if(f)break}if(!f)break;out.push(f)}return out}
 let items=[],cat='All',list=[],cur=0,loading=true;
 function draw(){const g=$('#gal');if(loading){g.innerHTML='<i class="skl"></i>'.repeat(6);return}const q=$('#q').value.toLowerCase();list=items.filter(x=>(cat=='All'||x.c==cat)&&x.t.toLowerCase().includes(q));if(cat=='All'){const by={};list.forEach(x=>(by[x.c]=by[x.c]||[]).push(x));const pick=new Set(),ks=Object.keys(by);for(let n=0;pick.size<6&&n<2;n++)ks.forEach(k=>{if(pick.size<6&&by[k][n])pick.add(by[k][n])});list=list.filter(x=>pick.has(x));}g.innerHTML=list.length?list.map((x,i)=>`<button class="gi" data-i="${i}" style="${sty(x.k)};animation-delay:${i*50}ms" aria-label="Open ${x.t}"><span class="ov"><img loading="lazy" src="${x.src}" alt="${x.t}"></span><span class="t">${x.c}</span></button>`).join(''):'<p class="empty">No samples match. Try another search or category.</p>'}
-Promise.all(SLUGS.map(s=>find(s[1]))).then(r=>{r.forEach((fs,i)=>fs.forEach((f,j)=>items.push({c:SLUGS[i][0],t:`${SLUGS[i][0]} sample ${j+1}`,src:f,k:SLUGS[i][2]})));if(!items.length){SLUGS.forEach((s,i)=>items.push({c:s[0],t:s[0]+' sample',src:ph(s[0],i),k:s[2]}));}loading=false;draw()});
+const loadGal=()=>Promise.all(SLUGS.map(s=>find(s[1]))).then(r=>{r.forEach((fs,i)=>fs.forEach((f,j)=>items.push({c:SLUGS[i][0],t:`${SLUGS[i][0]} sample ${j+1}`,src:f,k:SLUGS[i][2]})));if(!items.length){SLUGS.forEach((s,i)=>items.push({c:s[0],t:s[0]+' sample',src:ph(s[0],i),k:s[2]}));}loading=false;draw()});
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();loadGal()}},{rootMargin:'400px'}).observe($('#media'));
 $('#chips').innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}">${c}</button>`).join('');
 $('#chips').onclick=e=>{if(!e.target.classList.contains('chip'))return;document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');cat=e.target.textContent;draw();track('gallery_filter',{category:cat})};
 $('#q').oninput=draw;draw();
@@ -682,9 +709,9 @@ const fmt=t=>{t=Math.max(0,t||0);const h=Math.floor(t/3600),m=Math.floor(t%3600/
 const SVGP='<svg viewBox="0 0 24 24"><path class="f" d="M7 4l13 8-13 8z"/></svg>',SVGPA='<svg viewBox="0 0 24 24"><rect class="f" x="6" y="4" width="4.5" height="16" rx="1.2"/><rect class="f" x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>';
 const SVGV='<svg viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',SVGM='<svg viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 let vOpen=false,idleT,lastFocus=null;
-vv.src=VIDEO;vv.muted=true;vv.loop=true;vv.play().catch(()=>{});
+vv.muted=true;vv.loop=true;new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();vv.src=VIDEO;vv.play().catch(()=>{})}},{rootMargin:'300px'}).observe(vid);
 vv.onloadeddata=()=>vid.classList.add('live');
-vv.onerror=()=>{vid.classList.remove('live');const h=$('#vtt');if(h)h.textContent='Explore the PrepVia Study Kit'};
+vv.onerror=()=>{vid.classList.remove('live');};
 const setIdle=()=>{vp.classList.remove('idle');clearTimeout(idleT);if(!pv.paused)idleT=setTimeout(()=>{if(!$('#vpMenu').classList.contains('o'))vp.classList.add('idle')},2600)};
 const upd=()=>{const d=isFinite(pv.duration)?pv.duration:0,c=pv.currentTime||0,p=d?c/d*100:0;
  $('#vpFill').style.width=p+'%';$('#vpThumb').style.left=p+'%';$('#vpTime').textContent=fmt(c)+' / '+fmt(d);$('#vpSeek').setAttribute('aria-valuenow',Math.round(p));
@@ -743,22 +770,26 @@ icons();upd();
 
 /* ===== Plans carousel + site-wide package selection ===== */
 (()=>{const tr=$('#plt');if(!tr)return;const cards=[...tr.querySelectorAll('.plc')],dots=$('#plDots'),prev=$('#plPrev'),next=$('#plNext');
- const CHECKOUT='https://prepvia.shop/checkout.html',PLAN={neet:'neet',bundle:'jee-neet',jee:'jee'};
- const DETAILS={neet:{price:249,name:'NEET Package'},bundle:{price:499,name:'JEE & NEET + Extra'},jee:{price:249,name:'JEE Package'}};
+ const CHECKOUT='/checkout.html',PLAN={neet:'neet',bundle:'jee-neet',jee:'jee'};
+ const DETAILS={neet:{price:249,name:'NEET Package'},bundle:{price:499,name:'JEE & NEET + Extra (Class 11th + 12th)'},jee:{price:249,name:'JEE Package'}};
  let cur=cards.findIndex(c=>c.classList.contains('sel'));if(cur<0)cur=1;
  let hasChosenPlan=false;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const checkoutUrl=()=>CHECKOUT+'?plan='+PLAN[cards[cur].dataset.id];
- const syncSitePrice=()=>{const id=cards[cur].dataset.id,d=DETAILS[id];document.querySelectorAll('.now').forEach(el=>el.textContent='₹'+d.price);const sticky=$('#sb');if(sticky){sticky.querySelector('small').textContent=d.name;sticky.querySelector('b').textContent='₹'+d.price}document.querySelectorAll('[data-ev]').forEach(a=>{a.href=hasChosenPlan?checkoutUrl():'#plans'});};
+ const pfd=new Set(),prefetch=u=>{if(pfd.has(u))return;pfd.add(u);const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l)};
+ const idle=window.requestIdleCallback||(f=>setTimeout(f,400));
+ const go=(u,el)=>{if(el){el.classList.add('busy');if(el.classList.contains('pb'))el.textContent='Opening checkout…'}location.href=u};
+ addEventListener('pageshow',e=>{if(e.persisted){document.querySelectorAll('.busy').forEach(x=>x.classList.remove('busy'));paint()}});
+ const syncSitePrice=()=>{const id=cards[cur].dataset.id,d=DETAILS[id];document.querySelectorAll('.now').forEach(el=>el.textContent='₹'+d.price);const sticky=$('#sb');if(sticky){sticky.querySelector('small').textContent=d.name.replace(/\s*\(Class 11th \+ 12th\)/,'');sticky.querySelector('b').textContent='₹'+d.price}document.querySelectorAll('[data-ev]').forEach(a=>{a.href=hasChosenPlan?checkoutUrl():'#plans'});};
  const scrollToCards=()=>{const nav=$('#nav'),offset=(nav?nav.getBoundingClientRect().height:0)+14;const top=tr.getBoundingClientRect().top+window.scrollY-offset;window.scrollTo({top,behavior:reduce?'auto':'smooth'});};
  dots.innerHTML=cards.map((c,i)=>`<button type="button" aria-label="Select ${c.querySelector('.pn').firstChild.textContent.trim()}"></button>`).join('');
  const center=(i,smooth)=>{const c=cards[i];if(tr.scrollWidth<=tr.clientWidth+2)return;tr.scrollTo({left:c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})};
  const paint=()=>{cards.forEach((c,i)=>{const s=i===cur;c.classList.toggle('sel',s);c.setAttribute('aria-checked',s);const b=c.querySelector('.pb');b.innerHTML=s?(hasChosenPlan?`Continue to checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`:`Select this package <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`):'Choose'});
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));prev.disabled=cur===0;next.disabled=cur===cards.length-1;syncSitePrice()};
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));prev.disabled=cur===0;next.disabled=cur===cards.length-1;syncSitePrice();const pu=checkoutUrl();idle(()=>prefetch(pu))};
  const select=(i,scroll=true)=>{i=Math.max(0,Math.min(cards.length-1,i));const ch=i!==cur;cur=i;hasChosenPlan=true;paint();if(scroll)center(i,true);if(ch)track('plan_select',{plan:cards[i].dataset.id});};
- const buy=()=>{const id=cards[cur].dataset.id;hasChosenPlan=true;paint();track('plan_purchase',{plan:id});location.href=checkoutUrl()};
- document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(hasChosenPlan){track('plan_purchase',{plan:cards[cur].dataset.id,source:a.dataset.ev});location.href=checkoutUrl()}else{scrollToCards()}}));
- cards.forEach((c,i)=>{c.addEventListener('click',e=>{if(e.target.closest('.pb')){if(i!==cur)select(i);else if(hasChosenPlan)buy();else select(i,false);return}if(i!==cur||!hasChosenPlan)select(i)});
+ const buy=()=>{const id=cards[cur].dataset.id;hasChosenPlan=true;paint();track('plan_purchase',{plan:id});go(checkoutUrl(),cards[cur].querySelector('.pb'))};
+ document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(hasChosenPlan){track('plan_purchase',{plan:cards[cur].dataset.id,source:a.dataset.ev});go(checkoutUrl(),a)}else{scrollToCards()}}));
+ cards.forEach((c,i)=>{['pointerenter','touchstart'].forEach(ev=>c.addEventListener(ev,()=>prefetch(CHECKOUT+'?plan='+PLAN[c.dataset.id]),{passive:true,once:true}));c.addEventListener('click',e=>{if(e.target.closest('.pb')){if(i!==cur)select(i);else if(hasChosenPlan)buy();else select(i,false);return}if(i!==cur||!hasChosenPlan)select(i)});
   c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i!==cur||!hasChosenPlan)select(i);else buy()}else if(e.key==='ArrowRight'){e.preventDefault();select(i+1);cards[Math.min(cards.length-1,i+1)].focus({preventScroll:true})}else if(e.key==='ArrowLeft'){e.preventDefault();select(i-1);cards[Math.max(0,i-1)].focus({preventScroll:true})}})});
  [...dots.children].forEach((d,i)=>d.onclick=()=>select(i));prev.onclick=()=>select(cur-1);next.onclick=()=>select(cur+1);
  /* A deliberate swipe can also select a plan; ignore programmatic centring. */
@@ -788,4 +819,35 @@ document.getElementById('lgx').onclick=close;m.onclick=e=>{if(e.target===m)close
 addEventListener('keydown',e=>{if(e.key=='Escape')close()});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(ids.includes(k))open(k);else close()});
 if(ids.includes(location.hash.slice(1)))open(location.hash.slice(1));})();
-</script></body></html>
+</script>
+<script>
+(()=>{const m=document.getElementById('spm');if(!m)return;let last=null;
+const open=()=>{last=document.activeElement;m.classList.add('o');m.setAttribute('aria-hidden','false');document.getElementById('spgo').focus({preventScroll:true})};
+const close=()=>{m.classList.remove('o');m.setAttribute('aria-hidden','true');if(last&&last.focus)last.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-support]');if(a){e.preventDefault();open()}});
+document.getElementById('spx').onclick=close;
+m.addEventListener('click',e=>{if(e.target===m)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('o'))close()});
+})();
+</script>
+<script>
+(()=>{
+  /* Deters casual right-click, copy and save. Browser-delivered pages can never be made fully un-copyable. */
+  const el=t=>t&&(t.nodeType===1?t:t.parentElement);
+  const inField=t=>{const e=el(t);return !!(e&&e.closest&&e.closest('input,textarea'))};
+  const inCode=t=>{const e=el(t);return !!(e&&e.closest&&e.closest('#code'))};
+  const codeSel=()=>{const s=getSelection();return !!(s&&s.rangeCount&&s.toString()&&inCode(s.anchorNode)&&inCode(s.focusNode))};
+  document.addEventListener('contextmenu',e=>e.preventDefault(),true);
+  document.addEventListener('dragstart',e=>e.preventDefault(),true);
+  document.addEventListener('selectstart',e=>{if(!inField(e.target)&&!inCode(e.target))e.preventDefault()},true);
+  ['copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{if(inField(e.target)||codeSel())return;e.preventDefault()},true));
+  document.addEventListener('keydown',e=>{
+    const k=String(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
+    if(e.key==='F12'||e.key==='PrintScreen'){e.preventDefault();return}
+    if(mod&&e.shiftKey&&['i','j','c'].includes(k)){e.preventDefault();return}
+    if(mod&&['s','u','p'].includes(k)){e.preventDefault();return}
+    if(mod&&['c','x','a'].includes(k)&&!inField(e.target)&&!(k==='c'&&codeSel()))e.preventDefault();
+  },true);
+})();
+</script>
+</body></html>
