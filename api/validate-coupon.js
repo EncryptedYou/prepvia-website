@@ -1,9 +1,12 @@
 const { getCoupon, validateCoupon, calculateDiscount } = require('../lib/coupons');
 const { getPackage } = require('../lib/packages');
+const { rateLimit } = require('../lib/rate-limit');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ valid: false, message: 'Method not allowed' });
   try {
+    const limit = await rateLimit(req, 'validate-coupon', 30, 60);
+    if (limit.limited) { res.setHeader('Retry-After', '60'); return res.status(429).json({ valid: false, message: 'Too many coupon checks. Please wait a moment.' }); }
     const code = String(req.body?.code || '').trim().toUpperCase();
     const selectedPackage = getPackage(req.body?.package_id || 'bundle');
     if (!selectedPackage) return res.status(400).json({ valid: false, message: 'Please select a valid package.' });

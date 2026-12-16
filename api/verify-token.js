@@ -6,6 +6,7 @@ const sign = (value, secret) =>
   crypto.createHmac('sha256', secret).update(value).digest('hex');
 
 module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
   if (req.method !== 'POST') {
     return res.status(405).json({ verified: false });
   }
@@ -62,7 +63,8 @@ module.exports = async (req, res) => {
     // Server-side one-time claim for Meta Purchase attribution.
     // Unlike localStorage, this works across different browsers/devices.
     const purchaseClaimKey = 'meta:purchase:claimed:' + String(data.payment_id);
-    const shouldTrackPurchase = await redisSetNX(
+    const consentGranted = req.body?.consent === 'granted';
+    const shouldTrackPurchase = consentGranted ? await redisSetNX(
       purchaseClaimKey,
       JSON.stringify({
         payment_id: data.payment_id,
@@ -70,7 +72,7 @@ module.exports = async (req, res) => {
         claimedAt: Date.now()
       }),
       31536000
-    );
+    ) : false;
 
     const deliveryLink = getPackageDeliveryLink(data.package_id);
     if (!deliveryLink) return res.status(503).json({ verified: false, message: 'Package delivery is temporarily unavailable.' });

@@ -3,18 +3,27 @@ const {
   BASE_AMOUNT, RESERVATION_TTL, cleanCode, getCoupon, validateCoupon,
   calculateDiscount, redisSet, redisSetNX, redisDel, reservationKey, randomId, redisGet
 } = require('../lib/coupons');
-const { recordEvent } = require('../lib/analytics-store');
 const { getPackage } = require('../lib/packages');
+const { rateLimit } = require('../lib/rate-limit');
 module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
   let reservation = null;
   let orderCouponKey = null;
   try {
+    const limit = await rateLimit(req, 'create-order', 10, 600);
+    if (limit.limited) { res.setHeader('Retry-After', '600'); return res.status(429).json({ message: 'Too many payment attempts. Please wait a few minutes and try again.' }); }
+    if (JSON.stringify(req.body || {}).length > 8000) return res.status(413).json({ message: 'Request is too large.' });
     const { name, email, phone, coupon, analytics, telegram_link, package_id } = req.body || {};
     const selectedPackage = getPackage(package_id || 'bundle');
     if (!selectedPackage) return res.status(400).json({ message: 'Please select a valid package.' });
-    if (!name || !email || !/^\d{10}$/.test(String(phone || '')))
-      return res.status(400).json({ message: 'Invalid customer details.' });
+    const customerName = String(name || '').trim();
+    const customerEmail = String(email || '').trim().toLowerCase();
+    const customerPhone = String(phone || '').trim();
+    if (customerName.length < 2 || customerName.length > 100 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail) || customerEmail.length > 254 ||
+        !/^\d{10}$/.test(customerPhone))
+      return res.status(400).json({ message: 'Please enter a valid name, email address and 10-digit phone number.' });
 
     const key = process.env.RAZORPAY_KEY_ID;
     const secret = process.env.RAZORPAY_KEY_SECRET;
@@ -52,7 +61,7 @@ module.exports = async (req, res) => {
         currency: 'INR',
         receipt: 'pv_' + Date.now() + '_' + crypto.randomBytes(4).toString('hex'),
         notes: {
-          product: selectedPackage.name, package_id: selectedPackage.id, name: String(name), email: String(email), phone: String(phone),
+          product: selectedPackage.name, package_id: selectedPackage.id, name: customerName, email: customerEmail, phone: customerPhone,
           coupon: code || 'NONE', discount_paise: String(discount),
           ...(typeof telegram_link === 'string' && /^[a-f0-9]{64}$/i.test(telegram_link)
             ? { telegram_link: telegram_link.toLowerCase() }

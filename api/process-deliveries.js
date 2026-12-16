@@ -1,6 +1,7 @@
 const { redis } = require('../lib/delivery-queue');
 
 module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
   const cronSecret = process.env.CRON_SECRET;
   const authorization = String(req.headers.authorization || '');
   if (!cronSecret || authorization !== 'Bearer ' + cronSecret)
@@ -24,13 +25,12 @@ module.exports = async (req, res) => {
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': String(job.delivery_id || job.payment_id || '') },
         body: JSON.stringify(job)
       });
-      if (!response.ok) break; // leave this and later jobs queued for the next retry
-      await redis('lrem', 'delivery:queue', '1', raw);
-      delivered++;
+      if (!response.ok) break; // keep this and later jobs queued for manual recovery
+      delivered++; // webhook accepted; Activepieces must call /api/delivery-complete after Gmail succeeds
     }
-    return res.status(200).json({ success: true, delivered, pending: Math.max(0, jobs.length - delivered) });
+    return res.status(200).json({ success: true, delivered, pending: jobs.length });
   } catch (error) {
     console.error('Delivery queue processing error:', error);
-    return res.status(500).json({ message: 'Delivery retry failed; queued items have been retained.' });
+    return res.status(500).json({ message: 'Delivery dispatch failed; queued items have been retained.' });
   }
 };

@@ -14,6 +14,7 @@ async function listCoupons() {
 }
 
 module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
   if (!await requireAdmin(req, res)) return;
   try {
     if (req.method === 'GET') return res.status(200).json({ coupons: await listCoupons() });
