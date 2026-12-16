@@ -31,6 +31,7 @@ module.exports = async (req, res) => {
     if (await rateLimited(req)) return res.status(429).json({message:"Too many analytics requests."});
 
     const body = req.body || {};
+    if (body.consent !== "granted") return res.status(204).end();
     if (JSON.stringify(body).length > 12000) return res.status(413).json({message:"Analytics payload too large."});
     const allowed = new Set([
       "page_view","heartbeat","buy_click","scroll_depth","checkout_view",
