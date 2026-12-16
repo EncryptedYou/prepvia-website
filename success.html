@@ -211,7 +211,7 @@ h1{font-size:clamp(30px,8vw,38px);line-height:1.08;letter-spacing:-.035em;font-w
       const r = await fetch('/api/verify-token',{
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({token})
+        body:JSON.stringify({token,consent:(()=>{try{return localStorage.getItem('prepvia_consent_v1')==='accepted'?'granted':'denied'}catch(_){return 'denied'}})()})
       });
       const d = await r.json();
 
@@ -234,7 +234,10 @@ h1{font-size:clamp(30px,8vw,38px);line-height:1.08;letter-spacing:-.035em;font-w
       // Meta Pixel: fire Purchase only after server-side verification AND
       // only when the backend grants the one-time purchase claim.
       const pixelId = '1603265484823391';
-
+      let trackingAllowed=false;try{trackingAllowed=localStorage.getItem('prepvia_consent_v1')==='accepted'}catch(_){}
+      if(trackingAllowed){
+      window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});gtag('js',new Date());gtag('config','G-6XBM1BSLTY',{anonymize_ip:true});
+      const ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-6XBM1BSLTY';document.head.appendChild(ga);
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){
         n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
         if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
@@ -253,6 +256,7 @@ h1{font-size:clamp(30px,8vw,38px);line-height:1.08;letter-spacing:-.035em;font-w
           content_type:'product',
           content_ids:['prepvia-' + String(d.package_id || 'package')]
         });
+      }
       }
 
       // Reveal the success-page content only after server verification.
