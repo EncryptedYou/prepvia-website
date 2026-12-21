@@ -34,5 +34,23 @@
       ]
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/analytics/event",
+      "destination": "/api/analytics?action=event"
+    },
+    {
+      "source": "/api/analytics/stats",
+      "destination": "/api/analytics?action=stats"
+    },
+    {
+      "source": "/api/referral-coupon",
+      "destination": "/api/referrals?action=coupon"
+    },
+    {
+      "source": "/api/referral-stats",
+      "destination": "/api/referrals?action=stats"
+    }
+  ]
 }
