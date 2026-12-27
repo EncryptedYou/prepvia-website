@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something BIG is coming for students!</title>
+<meta name="claude:search" content="A coming-soon page announcing something big for students. Centred text and buttons sit over a full-screen background, with a dark and light toggle, a visual-only Get Notified button with a ripple, and a share button.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#fff;--muted:#d5dcee;--scrim:linear-gradient(rgba(10,16,48,.25),rgba(12,18,44,.6) 50%,rgba(33,33,33,.85));--cta:#fff;--ctaText:#111;--shadow:0 2px 16px rgba(0,0,0,.55)}
+:root.light{--text:#0b1a45;--muted:#2c3a63;--scrim:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.8));--cta:#1747c9;--ctaText:#fff;--shadow:0 1px 10px rgba(255,255,255,.8)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:Geist,system-ui,sans-serif;color:var(--text);background:radial-gradient(90% 40% at 100% 20%,#1747ea,transparent),radial-gradient(80% 40% at 0 40%,#0b86bd,transparent),#212121}
+video,.scrim{position:fixed;inset:0;width:100%;height:100%}
+video{object-fit:cover}
+.scrim{background:var(--scrim)}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(56px + env(safe-area-inset-top)) 24px calc(56px + env(safe-area-inset-bottom));text-shadow:var(--shadow)}
+svg{width:1em;height:1em;fill:currentColor;flex:none}
+.icon{font-size:30px;margin-bottom:18px}
+h1{font-size:clamp(1.6rem,6.5vw,2.6rem);font-weight:700;line-height:1.25;letter-spacing:-.02em;max-width:15em}
+p{font-size:.95rem;color:var(--muted);margin-top:12px}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:260px;border-radius:99px;font:500 .9rem/1.35 Geist,system-ui,sans-serif;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.cta{min-height:46px;margin-top:28px;padding:10px 20px;border:0;background:var(--cta);color:var(--ctaText);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cta.done{background:#137a4b;color:#fff;font-size:.8rem}
+.ghost{min-height:42px;margin-top:12px;border:1px solid currentColor;background:transparent;color:var(--text)}
+.credit{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));font-size:.75rem;display:flex;align-items:center;gap:5px}
+.credit svg{color:#ff5c7a}
+.toggle{position:fixed;z-index:2;top:calc(16px + env(safe-area-inset-top));right:16px;width:56px;height:28px;border:0;border-radius:99px;background:#0a1f5c;color:#cfe0ff;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.toggle svg{position:absolute;top:7px;font-size:14px}
+.moon{right:8px}.sun{left:8px;opacity:0}
+.knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .3s}
+:root.light .toggle{background:#dbe6ff;color:#1747c9}
+:root.light .knob{transform:translateX(28px);background:#1747c9}
+:root.light .moon{opacity:0}:root.light .sun{opacity:1}
+.ripple{position:absolute;border-radius:50%;background:rgba(47,107,255,.45);transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none}
+button:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@media (max-height:520px){.icon{display:none}.cta{margin-top:14px}.ghost{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){video,.ripple{display:none}}
+</style>
+</head>
+<body>
+<video autoplay muted loop playsinline src="web.mp4" aria-hidden="true"></video>
+<div class="scrim" aria-hidden="true"></div>
+
+<button class="toggle" id="toggle" role="switch" aria-checked="true" aria-label="Dark theme">
+  <svg class="moon" viewBox="0 0 24 24"><path d="M11 3a9 9 0 1 0 10 13A8 8 0 0 1 11 3z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg>
+  <span class="knob"></span>
+</button>
+
+<main>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c5 4 5 10 3 15H9C7 12 7 6 12 2zM7 12l-4 6 5-2zM17 12l4 6-5-2zM10 18h4l-2 5z"/></svg>
+  <h1>Something BIG is coming for students! 🚀</h1>
+  <p>Stay tuned! 🔥</p>
+  <button class="btn cta" id="notify" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7v5l2 3H3l2-3V9a7 7 0 0 1 7-7zM9 19h6a3 3 0 0 1-6 0z"/></svg>Get Notified</button>
+  <button class="btn ghost" id="share" aria-live="polite">Share with friends</button>
+  <div class="credit">Made with <svg viewBox="0 0 24 24" aria-label="love"><path d="M12 21C-6 9 6-2 12 6c6-8 18 3 0 15z"/></svg> Love For Students</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+$('toggle').onclick = () => {
+  const light = document.documentElement.classList.toggle('light');
+  $('toggle').setAttribute('aria-checked', !light);
+};
+$('notify').onclick = e => {
+  const btn = $('notify');
+  if (btn.dataset.used) return;
+  btn.dataset.used = '1';
+  const box = btn.getBoundingClientRect(), size = box.width * 2;
+  const x = e.detail ? e.clientX - box.left : box.width / 2;
+  const y = e.detail ? e.clientY - box.top : box.height / 2;
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  r.style.cssText = `width:${size}px;height:${size}px;left:${x - size / 2}px;top:${y - size / 2}px`;
+  btn.appendChild(r);
+  setTimeout(() => {
+    btn.classList.add('done');
+    btn.textContent = '✓ We will notify you when the website is live again.';
+  }, 650);
+};
+$('share').onclick = async () => {
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+    else {
+      await navigator.clipboard.writeText(location.href);
+      $('share').textContent = 'Link copied!';
+    }
+  } catch (err) {
+    if (err.name !== 'AbortError') $('share').textContent = 'Copy the link from your address bar';
+  }
+};
+</script>
+</body>
+</html>
